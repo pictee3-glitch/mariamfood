@@ -87,6 +87,9 @@ h2.sec{font-size:31px;margin:0 0 22px;font-weight:700}
 .price s{color:#9db3a4;font-size:14.5px;margin-left:6px}
 .add{margin-top:auto;width:100%;background:var(--green);color:#fff;border:0;border-radius:999px;padding:12px;font-weight:700;font-size:16px}
 .add:hover{background:var(--green-d)}
+.buy{width:100%;background:#e8590c;color:#fff;border:0;border-radius:999px;padding:12px;font-weight:700;font-size:16px;margin-top:8px}
+.buy:hover{background:#d9480f}
+.mbody .buy{margin-top:10px}
 .empty{grid-column:1/-1;text-align:center;background:#fff;border:1px dashed #bcd8c2;border-radius:14px;padding:44px 20px;color:var(--mut);font-size:18px}
 .viewmore{display:block;margin:30px auto 6px;background:#fff;color:var(--green-d);border:1.5px solid var(--green);border-radius:999px;padding:10px 34px;font-weight:700;letter-spacing:.05em}
 /* trust */
@@ -199,7 +202,7 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:10px}
  .banner{min-height:170px}.banner .txt{left:10px;top:10px;padding:9px 11px;max-width:68%}.banner .txt b{font-size:15.5px}.banner .txt span{font-size:12.5px}
  .cats{grid-template-columns:repeat(3,1fr);gap:10px}.cat img{height:74px}
  .grid{grid-template-columns:repeat(2,1fr);gap:11px}
- .card{padding:9px}.card h3{font-size:14.5px;min-height:40px}.add{font-size:14.5px;padding:11px 6px}
+ .card{padding:9px}.card h3{font-size:14.5px;min-height:40px}.add,.buy{font-size:14.5px;padding:11px 6px}
  h2.sec{font-size:25px}
  .trust h2{font-size:29px}.trustgrid{grid-template-columns:1fr;gap:6px}
  .trustimg{max-width:280px;margin:8px auto 26px;order:-1}
@@ -376,6 +379,21 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:10px}
   </div>
 </aside>
 
+<aside class="drawer" id="buyDrawer" aria-label="এখনই কিনুন">
+  <header><b>এখনই কিনুন</b><button class="x" id="closeBuyDrawer">✕</button></header>
+  <div class="items" id="buyItems"></div>
+  <div class="drawerfoot">
+    <div class="totalrow"><span>সর্বমোট</span><span id="buyGrand">৳0</span></div>
+    <p class="note">ডেলিভারি চার্জ অর্ডার নিশ্চিত করার সময় জানানো হবে।</p>
+    <input id="buyName" placeholder="আপনার নাম" autocomplete="name">
+    <input id="buyPhone" type="tel" placeholder="মোবাইল নম্বর" inputmode="tel" autocomplete="tel">
+    <textarea id="buyAddr" rows="2" placeholder="ডেলিভারির ঠিকানা" autocomplete="street-address"></textarea>
+    <a class="btn wa-btn" id="buyWaBtn" href="https://wa.me/8801711126126" target="_blank" rel="noopener">WhatsApp-এ অর্ডার পাঠান</a>
+    <button class="btn copybtn" id="buyCopyBtn">অর্ডারের তথ্য কপি করুন</button>
+    <p class="copied" id="buyCopied"></p>
+  </div>
+</aside>
+
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -441,7 +459,7 @@ var PAIRS=[
 ["মোহাম্মদপুর, ঢাকা","Mohammadpur, Dhaka"],["WhatsApp-এ অর্ডার পাঠান","Send Order on WhatsApp"],["WhatsApp-এ অর্ডার করুন","Order on WhatsApp"],
 ["অফিসের ঠিকানা","Office Location"],
 ["কপিরাইট © Mariam Food 2026 – সর্বস্বত্ব সংরক্ষিত","Copyright © Mariam Food 2026 – All Rights Reserved"],
-["কার্ট খুলুন","Open cart"],["🛒 আপনার কার্ট","🛒 Your Cart"],["সর্বমোট","Total"],
+["কার্ট খুলুন","Open cart"],["🛒 আপনার কার্ট","🛒 Your Cart"],["এখনই কিনুন","Buy Now"],["সর্বমোট","Total"],
 ["ডেলিভারি চার্জ অর্ডার নিশ্চিত করার সময় জানানো হবে।","Delivery charge will be confirmed when your order is placed."],
 ["আপনার নাম","Your name"],["মোবাইল নম্বর","Mobile number"],["ডেলিভারির ঠিকানা","Delivery address"],
 ["অর্ডারের তথ্য কপি করুন","Copy Order Details"],
@@ -459,7 +477,7 @@ var PAIRS=[
 ];
 var TO_EN={},TO_BN={};
 PAIRS.forEach(function(p){TO_EN[p[0]]=p[1];TO_BN[p[1]]=p[0]});
-function inDynamic(el){return el.closest&&el.closest("#grid,#cats,#catNav,#items,#mbox")}
+function inDynamic(el){return el.closest&&el.closest("#grid,#cats,#catNav,#items,#buyItems,#mbox")}
 function applyLang(l){
  LANG=l;
  document.documentElement.lang=l;
@@ -482,7 +500,7 @@ function applyLang(l){
      if(v&&map[v]!==undefined)el.setAttribute(attr,map[v]);
    });
  });
- closeModal();document.getElementById("copied").textContent="";
+ closeModal();document.getElementById("copied").textContent="";document.getElementById("buyCopied").textContent="";if(buyItem)renderBuy();
  renderCatNav();renderShopCats();render();updateCart();go(cur);
 }
 document.getElementById("langBn").onclick=function(){applyLang("bn")};
@@ -602,6 +620,7 @@ function render(){
    +(p.high
      ?'<button class="add" onclick="openProduct('+p.id+')">'+t("🛒 অপশন বাছুন","🛒 Select Options")+'</button>'
      :'<button class="add" onclick="addToCart('+p.id+',\'\', '+p.price+')">'+t("🛒 কার্টে যোগ করুন","🛒 Add to Cart")+'</button>')
+   +'<button class="buy" onclick="buyNow('+p.id+')">'+t("এখনই কিনুন","Buy Now")+'</button>'
    +'</article>';
  }).join("");
 }
@@ -619,12 +638,13 @@ document.getElementById("searchBtn").onclick=function(){
 function clearSearch(){document.getElementById("q").value="";setCat("all")}
 
 /* product modal */
+function getVariantLabels(p){return p.id===15?["500G","1KG"]:[t("ছোট সাইজ","Small"),t("বড় সাইজ","Large")]}
 var modal=document.getElementById("modal"),mbox=document.getElementById("mbox");
 function openProduct(id){
  var p=P[id],sel={label:"",price:p.price};
  var opts="";
  if(p.high){
-   var labels=p.id===15?["500G","1KG"]:[t("ছোট সাইজ","Small"),t("বড় সাইজ","Large")];
+   var labels=getVariantLabels(p);
    sel.label=labels[0];
    opts='<div class="opts">'+labels.map(function(l,i){
      return '<button data-i="'+i+'" class="'+(i===0?"on":"")+'">'+l+" — "+fmt(i===0?p.price:p.high)+"</button>";
@@ -633,8 +653,8 @@ function openProduct(id){
  }
  mbox.innerHTML='<img src="'+p.img+'" alt="'+pName(p)+'"><div class="mbody">'
   +'<h3>'+pName(p)+'</h3><p class="price">'+priceHtml(p)+' <span class="off" style="position:static">-'+p.off+'%</span></p>'
-  +'<p>'+t("Mariam Food-এর যত্নে বাছাই করা পণ্য। অর্ডার করতে কার্টে যোগ করুন — সারাদেশে ডেলিভারি দেওয়া হয়।","A carefully selected Mariam Food product. Add it to your cart to order — we deliver nationwide.")+'</p>'
-  +opts+'<button class="btn" id="mAdd" style="width:100%;justify-content:center">'+t("🛒 কার্টে যোগ করুন","🛒 Add to Cart")+'</button></div>'
+  +'<p>'+t("Mariam Food-এর যত্নে বাছাই করা পণ্য। কার্টে যোগ করুন অথবা এখনই কিনুন — সারাদেশে ডেলিভারি দেওয়া হয়।","A carefully selected Mariam Food product. Add it to your cart or buy now — we deliver nationwide.")+'</p>'
+  +opts+'<button class="btn" id="mAdd" style="width:100%;justify-content:center">'+t("🛒 কার্টে যোগ করুন","🛒 Add to Cart")+'</button><button class="buy" id="mBuy">'+t("এখনই কিনুন","Buy Now")+'</button></div>'
   +'<button class="x" id="mClose">✕</button>';
  modal.classList.add("on");document.body.style.overflow="hidden";
  document.getElementById("mClose").onclick=closeModal;
@@ -646,8 +666,9 @@ function openProduct(id){
    };
  });
  document.getElementById("mAdd").onclick=function(){addToCart(p.id,sel.label,sel.price);closeModal()};
+ document.getElementById("mBuy").onclick=function(){closeModal();buyNow(p.id,sel.label,sel.price)};
 }
-function closeModal(){modal.classList.remove("on");if(!drawer.classList.contains("on"))document.body.style.overflow=""}
+function closeModal(){modal.classList.remove("on");if(!drawer.classList.contains("on")&&!buyDrawer.classList.contains("on"))document.body.style.overflow=""}
 modal.addEventListener("click",function(e){if(e.target===modal)closeModal()});
 
 /* cart */
@@ -681,14 +702,66 @@ function updateCart(){
 }
 function chQty(k,d){cart[k].qty+=d;if(cart[k].qty<1)delete cart[k];updateCart()}
 function rmItem(k){delete cart[k];updateCart()}
-var drawer=document.getElementById("drawer"),overlay=document.getElementById("overlay");
-function openDrawer(){drawer.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden"}
-function closeDrawer(){drawer.classList.remove("on");overlay.classList.remove("on");document.body.style.overflow=""}
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeModal();closeDrawer()}});
+var drawer=document.getElementById("drawer"),buyDrawer=document.getElementById("buyDrawer"),overlay=document.getElementById("overlay");
+function openDrawer(){buyDrawer.classList.remove("on");drawer.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden"}
+function closeDrawer(){drawer.classList.remove("on");if(!buyDrawer.classList.contains("on"))overlay.classList.remove("on");if(!modal.classList.contains("on")&&!buyDrawer.classList.contains("on"))document.body.style.overflow=""}
+function openBuyDrawer(){drawer.classList.remove("on");buyDrawer.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden"}
+function closeBuyDrawer(){buyDrawer.classList.remove("on");if(!drawer.classList.contains("on"))overlay.classList.remove("on");if(!modal.classList.contains("on")&&!drawer.classList.contains("on"))document.body.style.overflow=""}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeModal();closeDrawer();closeBuyDrawer()}});
 document.getElementById("cartBtn").onclick=openDrawer;
 document.getElementById("floatCart").onclick=openDrawer;
 document.getElementById("closeDrawer").onclick=closeDrawer;
-overlay.onclick=closeDrawer;
+document.getElementById("closeBuyDrawer").onclick=closeBuyDrawer;
+overlay.onclick=function(){closeDrawer();closeBuyDrawer()};
+/* buy now: single product straight to the order form, cart untouched */
+var buyItem=null;
+function buyNow(pid,label,price){
+ var p=P[pid];
+ if(label===undefined){label=p.high?getVariantLabels(p)[0]:"";price=p.price}
+ buyItem={pid:pid,label:label,price:price,qty:1};
+ [["custName","buyName"],["custPhone","buyPhone"],["custAddr","buyAddr"]].forEach(function(pair){
+   var from=document.getElementById(pair[0]),to=document.getElementById(pair[1]);
+   if(!to.value.trim()&&from.value.trim())to.value=from.value;
+ });
+ document.getElementById("buyCopied").textContent="";
+ renderBuy();openBuyDrawer();
+}
+function renderBuy(){
+ if(!buyItem)return;
+ var p=P[buyItem.pid];
+ document.getElementById("buyGrand").textContent=fmt(buyItem.price*buyItem.qty);
+ var opts="";
+ if(p.high){
+   opts='<div class="opts">'+getVariantLabels(p).map(function(l,i){
+     var on=(i===0&&buyItem.price===p.price)||(i===1&&buyItem.price===p.high);
+     return '<button data-i="'+i+'" class="'+(on?"on":"")+'" onclick="buyVariant('+i+')">'+l+" — "+fmt(i===0?p.price:p.high)+"</button>";
+   }).join("")+"</div>";
+ }
+ document.getElementById("buyItems").innerHTML=
+  '<div class="citem"><img src="'+p.img+'" alt=""><div><h4>'+pName(p)+(buyItem.label?' <small>('+dispLabel(buyItem.label)+')</small>':'')+'</h4>'
+  +'<span class="p">'+fmt(buyItem.price)+'</span>'
+  +'<div class="qty"><button onclick="buyQty(-1)" aria-label="−">−</button><b>'+buyItem.qty+'</b><button onclick="buyQty(1)" aria-label="+">+</button></div>'
+  +'</div></div>'+opts
+  +'<p class="note" style="margin-top:14px">'+t("নাম, মোবাইল নম্বর ও ঠিকানা দিয়ে WhatsApp-এ অর্ডার পাঠান।","Enter your name, mobile number and address, then send the order on WhatsApp.")+'</p>';
+}
+function buyQty(d){if(!buyItem)return;buyItem.qty=Math.max(1,buyItem.qty+d);renderBuy()}
+function buyVariant(i){
+ if(!buyItem)return;var p=P[buyItem.pid];
+ buyItem.label=getVariantLabels(p)[i];buyItem.price=i===0?p.price:p.high;renderBuy();
+}
+function buildBuyOrderText(){
+ if(!buyItem)return null;
+ var lines=[t("Mariam Food — নতুন অর্ডার","Mariam Food — New Order"),""];
+ lines.push("• "+pName(P[buyItem.pid])+(buyItem.label?" ("+dispLabel(buyItem.label)+")":"")+" × "+buyItem.qty+" = "+fmt(buyItem.price*buyItem.qty));
+ lines.push(t("সর্বমোট: ","Total: ")+fmt(buyItem.price*buyItem.qty));
+ var n=document.getElementById("buyName").value.trim(),
+     ph=document.getElementById("buyPhone").value.trim(),
+     ad=document.getElementById("buyAddr").value.trim();
+ if(n)lines.push(t("নাম: ","Name: ")+n);
+ if(ph)lines.push(t("মোবাইল: ","Mobile: ")+ph);
+ if(ad)lines.push(t("ঠিকানা: ","Address: ")+ad);
+ return lines.join("\n");
+}
 function buildOrderText(){
  var keys=Object.keys(cart);
  if(!keys.length)return null;
@@ -704,28 +777,15 @@ function buildOrderText(){
  if(ad)lines.push(t("ঠিকানা: ","Address: ")+ad);
  return lines.join("\n");
 }
-function sendOrderWebhook(orderText){
+function sendWebhook(orderText,customer,items,total){
  if(!WEBHOOK_URL)return;
  try{
   var payload={
    source:"Mariam Food website",
    timestamp:new Date().toISOString(),
-   customer:{
-    name:document.getElementById("custName").value.trim(),
-    phone:document.getElementById("custPhone").value.trim(),
-    address:document.getElementById("custAddr").value.trim()
-   },
-   items:Object.keys(cart).map(function(k){
-    var it=cart[k];
-    return{
-     name:pName(P[it.pid]),
-     variant:it.label?dispLabel(it.label):"",
-     unit_price:it.price,
-     quantity:it.qty,
-     subtotal:it.price*it.qty
-    };
-   }),
-   total:cartTotals().total,
+   customer:customer,
+   items:items,
+   total:total,
    currency:"BDT",
    order_text:orderText
   };
@@ -738,20 +798,52 @@ function sendOrderWebhook(orderText){
   }).catch(function(){});
  }catch(e){}
 }
-function validateOrder(){
- var fields=[["custName",t("আপনার নাম লিখুন","Please enter your name")],
-             ["custPhone",t("মোবাইল নম্বর লিখুন","Please enter your mobile number")],
-             ["custAddr",t("ডেলিভারির ঠিকানা লিখুন","Please enter your delivery address")]];
+function sendOrderWebhook(orderText){
+ sendWebhook(orderText,{
+    name:document.getElementById("custName").value.trim(),
+    phone:document.getElementById("custPhone").value.trim(),
+    address:document.getElementById("custAddr").value.trim()
+   },Object.keys(cart).map(function(k){
+    var it=cart[k];
+    return{
+     name:pName(P[it.pid]),
+     variant:it.label?dispLabel(it.label):"",
+     unit_price:it.price,
+     quantity:it.qty,
+     subtotal:it.price*it.qty
+    };
+   }),cartTotals().total);
+}
+function sendBuyWebhook(orderText){
+ if(!buyItem)return;
+ sendWebhook(orderText,{
+    name:document.getElementById("buyName").value.trim(),
+    phone:document.getElementById("buyPhone").value.trim(),
+    address:document.getElementById("buyAddr").value.trim()
+   },[{
+     name:pName(P[buyItem.pid]),
+     variant:buyItem.label?dispLabel(buyItem.label):"",
+     unit_price:buyItem.price,
+     quantity:buyItem.qty,
+     subtotal:buyItem.price*buyItem.qty
+   }],buyItem.price*buyItem.qty);
+}
+function validateFields(nameId,phoneId,addrId){
+ var fields=[[nameId,t("আপনার নাম লিখুন","Please enter your name")],
+             [phoneId,t("মোবাইল নম্বর লিখুন","Please enter your mobile number")],
+             [addrId,t("ডেলিভারির ঠিকানা লিখুন","Please enter your delivery address")]];
  for(var i=0;i<fields.length;i++){
    var el=document.getElementById(fields[i][0]);
    if(!el.value.trim()){toast(fields[i][1]);el.focus();return false}
  }
- var digits=document.getElementById("custPhone").value.replace(/\D/g,"");
+ var digits=document.getElementById(phoneId).value.replace(/\D/g,"");
  if(digits.length!==11&&digits.length!==13){
    toast(t("সঠিক ১১ ডিজিটের মোবাইল নম্বর লিখুন","Please enter a valid 11-digit mobile number"));
-   document.getElementById("custPhone").focus();return false}
+   document.getElementById(phoneId).focus();return false}
  return true;
 }
+function validateOrder(){return validateFields("custName","custPhone","custAddr")}
+function validateBuyOrder(){return validateFields("buyName","buyPhone","buyAddr")}
 document.getElementById("waOrderBtn").onclick=function(e){
  var text=buildOrderText();
  if(!text){e.preventDefault();toast(t("আগে কার্টে পণ্য যোগ করুন","Please add products to your cart first"));return}
@@ -759,11 +851,8 @@ document.getElementById("waOrderBtn").onclick=function(e){
  sendOrderWebhook(text);
  this.href="https://wa.me/8801711126126?text="+encodeURIComponent(text);
 };
-document.getElementById("orderBtn").onclick=function(){
- var text=buildOrderText();
- if(!text){toast(t("আগে কার্টে পণ্য যোগ করুন","Please add products to your cart first"));return}
- if(!validateOrder())return;
- function done(){document.getElementById("copied").textContent=t("✓ অর্ডারের তথ্য কপি হয়েছে — WhatsApp-এ পেস্ট করে পাঠান।","✓ Order details copied — paste them into WhatsApp.")}
+function copyOrderText(text,copiedId){
+ function done(){document.getElementById(copiedId).textContent=t("✓ অর্ডারের তথ্য কপি হয়েছে — WhatsApp-এ পেস্ট করে পাঠান।","✓ Order details copied — paste them into WhatsApp.")}
  if(navigator.clipboard&&navigator.clipboard.writeText){
    navigator.clipboard.writeText(text).then(done,function(){fallback()});
  }else fallback();
@@ -772,6 +861,25 @@ document.getElementById("orderBtn").onclick=function(){
    ta.select();try{document.execCommand("copy");done()}catch(e){toast(text)}
    ta.remove();
  }
+}
+document.getElementById("orderBtn").onclick=function(){
+ var text=buildOrderText();
+ if(!text){toast(t("আগে কার্টে পণ্য যোগ করুন","Please add products to your cart first"));return}
+ if(!validateOrder())return;
+ copyOrderText(text,"copied");
+};
+document.getElementById("buyWaBtn").onclick=function(e){
+ var text=buildBuyOrderText();
+ if(!text){e.preventDefault();return}
+ if(!validateBuyOrder()){e.preventDefault();return}
+ sendBuyWebhook(text);
+ this.href="https://wa.me/8801711126126?text="+encodeURIComponent(text);
+};
+document.getElementById("buyCopyBtn").onclick=function(){
+ var text=buildBuyOrderText();
+ if(!text)return;
+ if(!validateBuyOrder())return;
+ copyOrderText(text,"buyCopied");
 };
 
 /* slider */

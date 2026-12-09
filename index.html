@@ -267,6 +267,7 @@ dialog::backdrop{background:rgba(8,20,12,.55)}
 .wa-alt:hover{background:var(--green-soft)!important}
 @media (prefers-color-scheme: dark){.wa-alt{color:#5fd68f!important}}
 .fail-ic{width:72px;height:72px;margin:14px auto 6px;border-radius:50%;background:var(--amber);color:#3a2703;display:grid;place-items:center;font-size:38px;font-weight:800;font-family:"Baloo Da 2","Hind Siliguri",sans-serif}
+.fail-ic svg{width:38px;height:38px}
 .scene{width:100%;max-width:380px;height:auto;margin:0 auto;display:block}
 .scene .ring{transform-box:fill-box;transform-origin:center;animation:ringSpin 26s linear infinite}
 @keyframes ringSpin{to{transform:rotate(360deg)}}
@@ -724,6 +725,15 @@ button.sv:hover strong{color:var(--green)}
       <div class="dlg-actions">
         <a class="btn wa-btn" id="orderFailWaBtn" href="https://wa.me/8801711126126" target="_blank" rel="noopener">Send Order on WhatsApp</a>
         <button class="btn copybtn" id="orderRetryBtn" type="button" style="margin-top:0">Try Again</button>
+      </div>
+    </div>
+    <div id="orderDuplicateView" hidden>
+      <div class="fail-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <h3 id="orderDuplicateTitle">Please wait a moment</h3>
+      <p id="orderDuplicateText">An order was placed from this phone number a short while ago. Please wait a bit before ordering again, or contact us on WhatsApp.</p>
+      <div class="dlg-actions">
+        <a class="btn wa-btn" id="orderDuplicateWaBtn" href="https://wa.me/8801711126126" target="_blank" rel="noopener">Contact on WhatsApp</a>
+        <button class="btn copybtn" id="orderDuplicateCloseBtn" type="button" style="margin-top:0">Close</button>
       </div>
     </div>
   </div>
@@ -1215,18 +1225,42 @@ function postOrder(order){
   body:JSON.stringify(order.payload),
   signal:ctrl?ctrl.signal:undefined
  }).then(function(res){
-  if(timer)clearTimeout(timer);
   if(!res.ok)throw new Error("HTTP "+res.status);
+  /* duplicate guard: the Apps Script replies {ok:false,reason:"duplicate"}
+     when the same phone number ordered within the last 30 minutes. Any
+     other body — or a body that cannot be read/parsed — on a successful
+     fetch still counts as success, as before. */
+  return res.text().then(function(txt){
+   if(timer)clearTimeout(timer);
+   try{
+    var data=JSON.parse(txt);
+    if(data&&data.ok===false&&data.reason==="duplicate")return "duplicate";
+   }catch(e){}
+   return "ok";
+  },function(){
+   if(timer)clearTimeout(timer);
+   return "ok";
+  });
  }).catch(function(err){
   if(timer)clearTimeout(timer);
   throw err;
  });
 }
-function showOrderResult(ok){
+function showOrderResult(state){
+ var ok=state===true||state==="ok";
+ var dup=state==="duplicate";
  var waHref="https://wa.me/8801711126126?text="+encodeURIComponent(lastOrder.waText||"");
  document.getElementById("orderSuccessView").hidden=!ok;
- document.getElementById("orderFailView").hidden=ok;
- if(ok){
+ document.getElementById("orderFailView").hidden=ok||dup;
+ document.getElementById("orderDuplicateView").hidden=!dup;
+ if(dup){
+  document.getElementById("orderDuplicateTitle").textContent=t("একটু অপেক্ষা করুন","Please wait a moment");
+  document.getElementById("orderDuplicateText").textContent=t(
+   "এই ফোন নম্বর থেকে কিছুক্ষণ আগেই একটি অর্ডার করা হয়েছে। আবার অর্ডার করতে কিছুক্ষণ অপেক্ষা করুন, অথবা WhatsApp-এ যোগাযোগ করুন।",
+   "An order was placed from this phone number a short while ago. Please wait a bit before ordering again, or contact us on WhatsApp.");
+  document.getElementById("orderDuplicateWaBtn").textContent=t("WhatsApp-এ যোগাযোগ করুন","Contact on WhatsApp");
+  document.getElementById("orderDuplicateCloseBtn").textContent=t("বন্ধ করুন","Close");
+ }else if(ok){
   var cname=lastOrder.payload.name,caddr=lastOrder.payload.address;
   document.getElementById("orderTitle").textContent=t("অর্ডার সফল হয়েছে!","Order Confirmed!");
   document.getElementById("orderMsg").textContent=t(
@@ -1263,8 +1297,9 @@ function submitOrder(kind,btn){
  if(orderSubmitting)return;
  var order=collectOrder(kind);
  lastOrder=order;orderSubmitting=true;setSubmitLoading(btn,true);
- postOrder(order).then(function(){
+ postOrder(order).then(function(result){
   orderSubmitting=false;setSubmitLoading(btn,false);
+  if(result==="duplicate"){showOrderResult("duplicate");return}
   if(kind==="cart"){cart={};updateCart()}
   showOrderResult(true);
  },function(){
@@ -1273,14 +1308,17 @@ function submitOrder(kind,btn){
  });
 }
 document.getElementById("orderClose").onclick=closeOrderModal;
+document.getElementById("orderDuplicateCloseBtn").onclick=closeOrderModal;
 document.getElementById("orderContinueBtn").onclick=closeOrderModal;
 orderModal.addEventListener("click",function(e){if(e.target===orderModal)closeOrderModal()});
 document.getElementById("orderRetryBtn").onclick=function(){
  if(!lastOrder||orderSubmitting)return;
  var btn=this;orderSubmitting=true;btn.disabled=true;
  btn.textContent=t("অর্ডার পাঠানো হচ্ছে…","Sending your order…");
- postOrder(lastOrder).then(function(){
+ postOrder(lastOrder).then(function(result){
   orderSubmitting=false;btn.disabled=false;
+  btn.textContent=t("আবার চেষ্টা করুন","Try Again");
+  if(result==="duplicate"){showOrderResult("duplicate");return}
   if(lastOrder.kind==="cart"){cart={};updateCart()}
   showOrderResult(true);
  },function(){

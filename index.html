@@ -273,42 +273,57 @@ dialog::backdrop{background:rgba(8,20,12,.55)}
 @keyframes ringSpin{to{transform:rotate(360deg)}}
 .scene .road{animation:roadMove 1.1s linear infinite}
 @keyframes roadMove{to{stroke-dashoffset:-24}}
-.scene .handshake{opacity:0;animation:hsScene 5.4s linear infinite}
-@keyframes hsScene{
- 0%{opacity:0;transform:translateY(14px) scale(.92)}
- 7%{opacity:1;transform:none}
- 40%{opacity:1;transform:none}
- 47%,100%{opacity:0;transform:translateY(14px) scale(.92)}
-}
-.scene .hs-shake{animation:hsShake 5.4s ease-in-out infinite}
-@keyframes hsShake{
- 0%,10%{transform:translateY(0)}
- 15%{transform:translateY(-8px)}20%{transform:translateY(1px)}
- 25%{transform:translateY(-8px)}30%{transform:translateY(1px)}
- 35%{transform:translateY(-6px)}40%,100%{transform:translateY(0)}
-}
-.scene .spark{transform-box:fill-box;transform-origin:center;opacity:0;animation:sparkPop 5.4s ease-in-out infinite}
-.scene .spark.s2{animation-delay:.18s}.scene .spark.s3{animation-delay:.36s}
-@keyframes sparkPop{
- 0%,9%{opacity:0;transform:scale(.3) rotate(0deg)}
- 16%{opacity:1;transform:scale(1.15) rotate(20deg)}
- 24%{opacity:1;transform:scale(.85) rotate(35deg)}
- 32%{opacity:1;transform:scale(1.1) rotate(50deg)}
- 42%,100%{opacity:0;transform:scale(.4) rotate(70deg)}
-}
-.scene .walk-bg{opacity:0;animation:walkBg 5.4s linear infinite}
-@keyframes walkBg{0%,45%{opacity:0}52%,90%{opacity:1}97%,100%{opacity:0}}
-.scene .boy{opacity:0;animation:boyWalk 5.4s linear infinite}
-@keyframes boyWalk{
- 0%,45%{opacity:0;transform:translateX(-196px)}
- 48%{opacity:1;transform:translateX(-178px)}
- 90%{opacity:1;transform:translateX(168px)}
- 96%,100%{opacity:0;transform:translateX(198px)}
-}
-.scene .boy-bob{animation:boyBob .28s ease-in-out infinite alternate}
-@keyframes boyBob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
-.scene .wheel{transform-box:fill-box;transform-origin:center;animation:wheelSpin .45s linear infinite}
-@keyframes wheelSpin{to{transform:rotate(360deg)}}
+/* order-success story (6s loop): two people handshake -> delivery man picks up
+   the parcel -> carries it to the bike -> mounts -> rides off waving at viewer */
+.scene .hs-people{opacity:0;animation:hsPeople 6s linear infinite}
+@keyframes hsPeople{0%{opacity:0;transform:translateY(10px)}4%,21%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(10px)}}
+.scene .hs-fore-l{transform-box:view-box;transform-origin:166px 100px;animation:hsForeL 6s ease-in-out infinite}
+@keyframes hsForeL{0%,5%{transform:rotate(0)}8%{transform:rotate(-9deg)}11%{transform:rotate(2deg)}14%{transform:rotate(-9deg)}17%{transform:rotate(2deg)}20%,100%{transform:rotate(0)}}
+.scene .hs-fore-r{transform-box:view-box;transform-origin:196px 102px;animation:hsForeR 6s ease-in-out infinite}
+@keyframes hsForeR{0%,5%{transform:rotate(0)}8%{transform:rotate(9deg)}11%{transform:rotate(-2deg)}14%{transform:rotate(9deg)}17%{transform:rotate(-2deg)}20%,100%{transform:rotate(0)}}
+.scene .hs-badge{transform-box:fill-box;transform-origin:center;animation:hsBadge 6s ease-in-out infinite}
+@keyframes hsBadge{0%,4%{opacity:0;transform:scale(.3)}8%{opacity:1;transform:scale(1.15)}11%,21%{opacity:1;transform:scale(1)}25%,100%{opacity:0;transform:scale(.6)}}
+.scene .spark{transform-box:fill-box;transform-origin:center;opacity:0;animation:sparkPop 6s ease-in-out infinite}
+.scene .spark.s2{animation-delay:.12s}.scene .spark.s3{animation-delay:.24s}
+@keyframes sparkPop{0%,5%{opacity:0;transform:scale(.3) rotate(0deg)}9%{opacity:1;transform:scale(1.15) rotate(20deg)}13%{opacity:1;transform:scale(.85) rotate(35deg)}17%{opacity:1;transform:scale(1.1) rotate(50deg)}22%,100%{opacity:0;transform:scale(.4) rotate(70deg)}}
+.scene .walk-bg{opacity:0;animation:walkBg 6s linear infinite}
+@keyframes walkBg{0%,23%{opacity:0}27%,91%{opacity:1}95%,100%{opacity:0}}
+.scene .bike{opacity:0;transform:translateX(46px);animation:bikeScene 6s linear infinite}
+@keyframes bikeScene{0%,23%{opacity:0;transform:translate(46px,0)}27%,64%{opacity:1;transform:translate(46px,0)}70%{opacity:1;transform:translate(64px,-1px)}76%{transform:translate(92px,0)}82%{transform:translate(128px,-1px)}87%{transform:translate(190px,0)}92%{opacity:1;transform:translate(290px,0)}95%,100%{opacity:0;transform:translate(345px,0)}}
+.scene .rider{opacity:0;transform:translateX(46px);animation:riderScene 6s linear infinite}
+@keyframes riderScene{0%,54%{opacity:0;transform:translate(46px,-14px)}58%,64%{opacity:1;transform:translate(46px,0)}70%{transform:translate(64px,-1px)}76%{transform:translate(92px,0)}82%{transform:translate(128px,-1px)}87%{transform:translate(190px,0)}92%{opacity:1;transform:translate(290px,0)}95%,100%{opacity:0;transform:translate(345px,0)}}
+.scene .parcel{opacity:0;animation:parcelScene 6s linear infinite}
+@keyframes parcelScene{0%,23%{opacity:0;transform:translate(-8px,56px)}27%,34%{opacity:1;transform:translate(-8px,56px)}40%{transform:translate(-24px,-2px)}43%{transform:translate(-24px,4px)}45%{transform:translate(0px,1px)}47%{transform:translate(23px,4px)}49%{transform:translate(46px,1px)}51%{transform:translate(70px,4px)}53%{transform:translate(93px,1px)}54%{transform:translate(104px,4px)}57%{transform:translate(74px,-16px)}60%,64%{transform:translate(46px,0)}70%{transform:translate(64px,-1px)}76%{transform:translate(92px,0)}82%{transform:translate(128px,-1px)}87%{transform:translate(190px,0)}92%{opacity:1;transform:translate(290px,0)}95%{opacity:0;transform:translate(345px,0)}100%{opacity:0;transform:translate(-8px,56px)}}
+.scene .man{opacity:0;animation:manScene 6s linear infinite}
+@keyframes manScene{0%,23%{opacity:0;transform:translate(0,0)}27%,43%{opacity:1;transform:translate(0,0)}45%{transform:translate(24px,0)}47%{transform:translate(47px,0)}49%{transform:translate(70px,0)}51%{transform:translate(94px,0)}53%{transform:translate(117px,0)}54%{opacity:1;transform:translate(128px,0)}57%{opacity:0;transform:translate(128px,-14px)}100%{opacity:0;transform:translate(0,0)}}
+.scene .man-bob{animation:manBob 6s linear infinite}
+@keyframes manBob{0%,43%{transform:translateY(0)}45%{transform:translateY(-3px)}47%{transform:translateY(0)}49%{transform:translateY(-3px)}51%{transform:translateY(0)}53%{transform:translateY(-3px)}54%,100%{transform:translateY(0)}}
+.scene .man-upper{transform-box:view-box;transform-origin:88px 120px;animation:manBend 6s ease-in-out infinite}
+@keyframes manBend{0%,27%{transform:rotate(0)}33%,36%{transform:rotate(25deg)}42%,100%{transform:rotate(0)}}
+.scene .leg-l{transform-box:view-box;transform-origin:82px 118px;animation:legL 6s linear infinite}
+@keyframes legL{0%,42%{transform:rotate(0)}44%{transform:rotate(15deg)}46%{transform:rotate(-13deg)}48%{transform:rotate(15deg)}50%{transform:rotate(-13deg)}52%{transform:rotate(13deg)}54%,100%{transform:rotate(0)}}
+.scene .leg-r{transform-box:view-box;transform-origin:94px 118px;animation:legR 6s linear infinite}
+@keyframes legR{0%,42%{transform:rotate(0)}44%{transform:rotate(-13deg)}46%{transform:rotate(15deg)}48%{transform:rotate(-13deg)}50%{transform:rotate(15deg)}52%{transform:rotate(-11deg)}54%,100%{transform:rotate(0)}}
+.scene .arms-down{opacity:0;animation:armsDown 6s linear infinite}
+@keyframes armsDown{0%,23%{opacity:0}27%,28%{opacity:1}31%,100%{opacity:0}}
+.scene .arms-reach{opacity:0;animation:armsReach 6s linear infinite}
+@keyframes armsReach{0%,28%{opacity:0}31%,35%{opacity:1}38%,100%{opacity:0}}
+.scene .arms-hold{opacity:0;animation:armsHold 6s linear infinite}
+@keyframes armsHold{0%,36%{opacity:0;transform:translate(0,0)}39%,43%{opacity:1;transform:translate(0,0)}45%{transform:translate(24px,-3px)}47%{transform:translate(47px,0)}49%{transform:translate(70px,-3px)}51%{transform:translate(94px,0)}53%{transform:translate(117px,-3px)}54%{opacity:1;transform:translate(128px,0)}57%,100%{opacity:0;transform:translate(128px,-14px)}}
+.scene .grip-arm{animation:gripArm 6s linear infinite}
+@keyframes gripArm{0%,66%{opacity:1}68%,83%{opacity:0}85%,100%{opacity:1}}
+.scene .wave-arm{opacity:0;transform-box:view-box;transform-origin:196px 74px;animation:waveArm 6s ease-in-out infinite}
+@keyframes waveArm{0%,66%{opacity:0;transform:rotate(24deg)}68%{opacity:1;transform:rotate(-14deg)}70.5%{transform:rotate(15deg)}73%{transform:rotate(-14deg)}75.5%{transform:rotate(15deg)}78%{transform:rotate(-14deg)}80.5%{transform:rotate(13deg)}83%{opacity:1;transform:rotate(-6deg)}85%,100%{opacity:0;transform:rotate(24deg)}}
+.scene .wave-arcs{opacity:0;animation:waveArcs 6s linear infinite}
+@keyframes waveArcs{0%,67%{opacity:0}69%{opacity:.9}72%{opacity:.35}75%{opacity:.9}78%{opacity:.35}81%{opacity:.9}84%,100%{opacity:0}}
+.scene .face-side,.scene .brim-side{animation:faceSide 6s linear infinite}
+@keyframes faceSide{0%,66%{opacity:1}68%,83%{opacity:0}85%,100%{opacity:1}}
+.scene .face-front,.scene .brim-front{opacity:0;animation:faceFront 6s linear infinite}
+@keyframes faceFront{0%,66%{opacity:0}68%,83%{opacity:1}85%,100%{opacity:0}}
+.scene .wheel{transform-box:fill-box;transform-origin:center;animation:wheelSpin 6s linear infinite}
+@keyframes wheelSpin{0%,64%{transform:rotate(0)}76%{transform:rotate(540deg)}87%{transform:rotate(1260deg)}95%,100%{transform:rotate(1800deg)}}
+.scene .ride-fx{opacity:0;animation:rideFx 6s linear infinite}
+@keyframes rideFx{0%,64%{opacity:0}67%,90%{opacity:1}93%,100%{opacity:0}}
 .scene .dust{transform-box:fill-box;transform-origin:center;animation:dustPuff .76s ease-out infinite}
 .scene .dust.d2{animation-delay:.38s}
 @keyframes dustPuff{0%{opacity:.55;transform:scale(.5)}100%{opacity:0;transform:scale(1.5) translateX(-8px)}}
@@ -372,7 +387,7 @@ button.sv:hover strong{color:var(--green)}
 .catcount{position:absolute;top:10px;right:10px;background:var(--green-soft);color:var(--green);font-size:.78rem;font-weight:700;min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
 @media(max-width:820px){.services{grid-template-columns:1fr 1fr}.offers{padding:16px 12px 18px}}
 @media(max-width:430px){.services{grid-template-columns:1fr}}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.overlay,.toast,.slide img{transition:none}.drawer.on{animation:none}.scene *{animation:none!important}.scene .handshake,.scene .spark,.scene .walk-bg{opacity:0}.scene .boy{opacity:1;transform:none}.btn .spin{animation:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.overlay,.toast,.slide img{transition:none}.drawer.on{animation:none}.scene *{animation:none!important}.scene .hs-people,.scene .spark,.scene .man,.scene .arms-down,.scene .arms-reach,.scene .arms-hold,.scene .wave-arm,.scene .wave-arcs,.scene .face-front,.scene .brim-front,.scene .ride-fx{opacity:0}.scene .walk-bg,.scene .bike,.scene .rider,.scene .parcel,.scene .grip-arm,.scene .face-side,.scene .brim-side{opacity:1}.scene .parcel{transform:translateX(46px)}.btn .spin{animation:none}}
 </style>
 </head>
 <body>
@@ -649,32 +664,14 @@ button.sv:hover strong{color:var(--green)}
         </g>
         <line x1="18" y1="184" x2="342" y2="184" stroke-width="3" stroke-linecap="round" opacity=".55" style="stroke:var(--green)"/>
         <line class="road" x1="28" y1="197" x2="332" y2="197" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 10" opacity=".8" style="stroke:var(--amber)"/>
-        <g class="handshake">
-          <g transform="translate(180,34)"><path class="spark" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" style="fill:var(--amber)"/></g>
-          <g transform="translate(112,50)"><path class="spark s2" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" style="fill:var(--green)"/></g>
-          <g transform="translate(250,48)"><path class="spark s3" d="M0 -10 L2.6 -2.6 L10 0 L2.6 2.6 L0 10 L-2.6 2.6 L-10 0 L-2.6 -2.6 Z" style="fill:var(--amber)"/></g>
-          <g class="hs-shake">
-            <path d="M146 68 q34 -24 68 0" fill="none" stroke-width="4" stroke-linecap="round" opacity=".65" style="stroke:var(--green)"/>
-            <polygon points="34,74 116,90 108,126 30,114" style="fill:var(--green)"/>
-            <polygon points="100,88 118,91 110,127 92,124" style="fill:var(--amber)"/>
-            <line x1="108" y1="108" x2="160" y2="110" stroke="#e8a06a" stroke-width="27" stroke-linecap="round"/>
-            <polygon points="326,74 244,90 252,126 330,114" style="fill:var(--amber)"/>
-            <polygon points="260,88 242,91 250,127 268,124" style="fill:var(--green)"/>
-            <line x1="252" y1="108" x2="200" y2="110" stroke="#b97a4a" stroke-width="27" stroke-linecap="round"/>
-            <ellipse cx="169" cy="110" rx="21" ry="31" transform="rotate(-16 169 110)" fill="#f2b183" stroke="rgba(0,0,0,.08)"/>
-            <ellipse cx="192" cy="110" rx="21" ry="31" transform="rotate(16 192 110)" fill="#c68642" stroke="rgba(0,0,0,.08)"/>
-            <path d="M163 88 q16 4 15 20" fill="none" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/>
-            <path d="M178 84 q16 6 14 24" fill="none" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/>
-            <path d="M193 88 q14 6 11 20" fill="none" stroke="#a96a35" stroke-width="5" stroke-linecap="round"/>
-            <path d="M152 100 q-9 15 4 25" fill="none" stroke="#d98e54" stroke-width="6" stroke-linecap="round"/>
+        <g class="bike">
+          <g class="ride-fx">
+            <line class="speed" x1="38" y1="92" x2="72" y2="92" stroke-width="5" stroke-linecap="round" style="stroke:var(--amber)"/>
+            <line class="speed sp2" x1="28" y1="112" x2="68" y2="112" stroke-width="5" stroke-linecap="round" style="stroke:var(--green)"/>
+            <line class="speed sp3" x1="42" y1="132" x2="74" y2="132" stroke-width="5" stroke-linecap="round" style="stroke:var(--amber)"/>
+            <ellipse class="dust" cx="104" cy="176" rx="14" ry="5" fill="#c9d4c9"/>
+            <ellipse class="dust d2" cx="86" cy="164" rx="10" ry="4" fill="#c9d4c9"/>
           </g>
-        </g>
-        <g class="boy"><g class="boy-bob">
-          <line class="speed" x1="38" y1="92" x2="72" y2="92" stroke-width="5" stroke-linecap="round" style="stroke:var(--amber)"/>
-          <line class="speed sp2" x1="28" y1="112" x2="68" y2="112" stroke-width="5" stroke-linecap="round" style="stroke:var(--green)"/>
-          <line class="speed sp3" x1="42" y1="132" x2="74" y2="132" stroke-width="5" stroke-linecap="round" style="stroke:var(--amber)"/>
-          <ellipse class="dust" cx="104" cy="176" rx="14" ry="5" fill="#c9d4c9"/>
-          <ellipse class="dust d2" cx="86" cy="164" rx="10" ry="4" fill="#c9d4c9"/>
           <line x1="150" y1="148" x2="112" y2="155" stroke="#9aa7a0" stroke-width="7" stroke-linecap="round"/>
           <g class="wheel"><circle cx="128" cy="162" r="20" fill="none" stroke="#26332a" stroke-width="7"/><path d="M128 144 v36 M110 162 h36 M115 149 l26 26 M141 149 l-26 26" stroke="#9aa7a0" stroke-width="3"/><circle cx="128" cy="162" r="5" style="fill:var(--amber)"/></g>
           <g class="wheel"><circle cx="238" cy="162" r="20" fill="none" stroke="#26332a" stroke-width="7"/><path d="M238 144 v36 M220 162 h36 M225 149 l26 26 M251 149 l-26 26" stroke="#9aa7a0" stroke-width="3"/><circle cx="238" cy="162" r="5" style="fill:var(--amber)"/></g>
@@ -682,33 +679,153 @@ button.sv:hover strong{color:var(--green)}
           <line x1="238" y1="162" x2="228" y2="96" stroke="#7d8b82" stroke-width="6" stroke-linecap="round"/>
           <rect x="162" y="132" width="34" height="22" rx="6" fill="#3c4a42"/>
           <ellipse cx="198" cy="118" rx="23" ry="11" transform="rotate(-8 198 118)" style="fill:var(--green)"/>
+          <line x1="104" y1="128" x2="120" y2="152" stroke="#7d8b82" stroke-width="4" stroke-linecap="round"/>
+          <line x1="140" y1="128" x2="132" y2="152" stroke="#7d8b82" stroke-width="4" stroke-linecap="round"/>
+          <line x1="92" y1="128" x2="148" y2="128" stroke="#7d8b82" stroke-width="5" stroke-linecap="round"/>
           <rect x="146" y="106" width="42" height="10" rx="5" fill="#26332a"/>
           <path d="M228 98 q-4 -14 -20 -13" fill="none" stroke="#26332a" stroke-width="5" stroke-linecap="round"/>
           <circle cx="235" cy="106" r="8" style="fill:var(--amber)" stroke="#b97a0e" stroke-width="2"/>
+        </g>
+        <g class="man"><g class="man-bob">
+          <g class="leg-l"><line x1="82" y1="118" x2="79" y2="168" stroke="#2f5578" stroke-width="13" stroke-linecap="round"/><ellipse cx="76" cy="175" rx="11" ry="5" style="fill:var(--amber)"/></g>
+          <g class="leg-r"><line x1="94" y1="118" x2="97" y2="168" stroke="#23405c" stroke-width="13" stroke-linecap="round"/><ellipse cx="100" cy="175" rx="11" ry="5" style="fill:var(--amber)"/></g>
+          <g class="man-upper">
+            <line x1="88" y1="118" x2="88" y2="78" stroke-width="30" stroke-linecap="round" style="stroke:var(--green)"/>
+            <rect x="74" y="110" width="28" height="8" rx="3" fill="#23405c"/>
+            <polygon points="79,66 97,66 88,80" style="fill:var(--amber)"/>
+            <circle cx="88" cy="48" r="21" fill="#f2b183"/>
+            <path d="M67 46 a21 21 0 0 1 42 0 Z" style="fill:var(--green)"/>
+            <path d="M84 28 a21 21 0 0 1 12 5 l-3 13 h-7 Z" style="fill:var(--amber)"/>
+            <ellipse cx="106" cy="45" rx="12" ry="4.5" fill="#26332a" opacity=".85"/>
+            <circle cx="97" cy="52" r="3" fill="#26332a"/>
+            <path d="M93 60 q6 5 12 1" fill="none" stroke="#26332a" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="90" cy="59" r="4.5" fill="#f1948a" opacity=".55"/>
+          </g>
+        </g></g>
+        <g class="parcel">
           <rect x="90" y="72" width="60" height="54" rx="7" fill="#e3ac67" stroke="#b97a0e" stroke-width="2"/>
           <line x1="90" y1="84" x2="150" y2="84" stroke="#b97a0e" stroke-width="2"/>
           <rect x="114" y="72" width="10" height="54" fill="#f0c98a" opacity=".8"/>
           <rect x="96" y="90" width="48" height="29" rx="3" fill="#ffffff" stroke="#d9b878"/>
           <text id="parcelName" x="120" y="103" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8a5a12" font-family="Hind Siliguri,sans-serif"></text>
           <text id="parcelAddr" x="120" y="114" text-anchor="middle" font-size="6.5" fill="#8a7a5c" font-family="Hind Siliguri,sans-serif"></text>
-          <line x1="150" y1="118" x2="162" y2="112" stroke="#7d8b82" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g class="arms-down">
+          <line x1="76" y1="80" x2="66" y2="108" stroke-width="12" stroke-linecap="round" style="stroke:var(--green)"/>
+          <line x1="66" y1="108" x2="64" y2="124" stroke="#f2b183" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="64" cy="127" r="6" fill="#f2b183"/>
+          <line x1="100" y1="80" x2="110" y2="108" stroke-width="12" stroke-linecap="round" style="stroke:var(--green)"/>
+          <line x1="110" y1="108" x2="112" y2="124" stroke="#f2b183" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="112" cy="127" r="6" fill="#f2b183"/>
+        </g>
+        <g class="arms-reach">
+          <line x1="102" y1="86" x2="94" y2="118" stroke-width="12" stroke-linecap="round" style="stroke:var(--green)"/>
+          <line x1="94" y1="118" x2="88" y2="150" stroke="#f2b183" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="88" cy="154" r="6.5" fill="#f2b183"/>
+          <line x1="110" y1="86" x2="124" y2="118" stroke-width="12" stroke-linecap="round" style="stroke:var(--green)"/>
+          <line x1="124" y1="118" x2="134" y2="150" stroke="#f2b183" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="135" cy="154" r="6.5" fill="#f2b183"/>
+        </g>
+        <g class="arms-hold">
+          <line x1="76" y1="82" x2="64" y2="100" stroke-width="12" stroke-linecap="round" style="stroke:var(--green)"/>
+          <line x1="64" y1="100" x2="68" y2="112" stroke="#f2b183" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="69" cy="114" r="6.5" fill="#f2b183"/>
+          <line x1="100" y1="82" x2="114" y2="100" stroke-width="12" stroke-linecap="round" style="stroke:var(--green)"/>
+          <line x1="114" y1="100" x2="122" y2="112" stroke="#f2b183" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="123" cy="114" r="6.5" fill="#f2b183"/>
+        </g>
+        <g class="rider">
           <line x1="168" y1="104" x2="193" y2="123" stroke="#2f5578" stroke-width="14" stroke-linecap="round"/>
           <line x1="193" y1="123" x2="187" y2="148" stroke="#23405c" stroke-width="11" stroke-linecap="round"/>
           <ellipse cx="192" cy="152" rx="11" ry="5" style="fill:var(--amber)"/>
           <line x1="166" y1="106" x2="196" y2="72" stroke-width="27" stroke-linecap="round" style="stroke:var(--green)"/>
           <polygon points="188,62 204,68 196,82" style="fill:var(--amber)"/>
-          <line x1="196" y1="74" x2="213" y2="88" stroke-width="13" stroke-linecap="round" style="stroke:var(--green)"/>
-          <line x1="213" y1="88" x2="211" y2="86" stroke="#f2b183" stroke-width="10" stroke-linecap="round"/>
-          <circle cx="210" cy="85" r="6" fill="#f2b183"/>
+          <g class="grip-arm">
+            <line x1="196" y1="74" x2="212" y2="87" stroke-width="13" stroke-linecap="round" style="stroke:var(--green)"/>
+            <circle cx="210" cy="85" r="6" fill="#f2b183"/>
+          </g>
+          <g class="wave-arcs" fill="none" stroke-width="4" stroke-linecap="round">
+            <path d="M148 38 q-10 -16 0 -30" style="stroke:var(--amber)"/>
+            <path d="M196 8 q16 2 20 16" style="stroke:var(--green)"/>
+          </g>
+          <g class="wave-arm">
+            <line x1="196" y1="74" x2="179" y2="49" stroke-width="13" stroke-linecap="round" style="stroke:var(--green)"/>
+            <line x1="179" y1="49" x2="173" y2="26" stroke="#f2b183" stroke-width="10" stroke-linecap="round"/>
+            <path d="M166 16 L163 7 M172 14 L172 5 M178 16 L181 7" stroke="#f2b183" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <circle cx="172" cy="21" r="7" fill="#f2b183"/>
+          </g>
           <circle cx="209" cy="52" r="24" fill="#f2b183"/>
           <path d="M185 50 a24 24 0 0 1 48 0 Z" style="fill:var(--green)"/>
           <path d="M201 28 a24 24 0 0 1 14 6 l-4 16 h-8 Z" style="fill:var(--amber)"/>
-          <ellipse cx="228" cy="51" rx="13" ry="5" fill="#26332a" opacity=".85"/>
+          <ellipse class="brim-side" cx="228" cy="51" rx="13" ry="5" fill="#26332a" opacity=".85"/>
+          <ellipse class="brim-front" cx="209" cy="49" rx="18" ry="5.5" fill="#26332a" opacity=".85"/>
           <path d="M192 50 q-2 14 8 20" fill="none" stroke="#26332a" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="217" cy="58" r="3.2" fill="#26332a"/>
-          <path d="M212 67 q7 6 14 1" fill="none" stroke="#26332a" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="206" cy="66" r="5" fill="#f1948a" opacity=".55"/>
-        </g></g>
+          <g class="face-side">
+            <circle cx="217" cy="58" r="3.2" fill="#26332a"/>
+            <path d="M212 67 q7 6 14 1" fill="none" stroke="#26332a" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="206" cy="66" r="5" fill="#f1948a" opacity=".55"/>
+          </g>
+          <g class="face-front">
+            <circle cx="200" cy="57" r="3.2" fill="#26332a"/>
+            <circle cx="218" cy="57" r="3.2" fill="#26332a"/>
+            <path d="M200 66 q9 7 18 0" fill="none" stroke="#26332a" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="193" cy="65" r="4.5" fill="#f1948a" opacity=".55"/>
+            <circle cx="225" cy="65" r="4.5" fill="#f1948a" opacity=".55"/>
+          </g>
+        </g>
+        <g class="hs-people">
+          <g transform="translate(88,44)"><path class="spark" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" style="fill:var(--amber)"/></g>
+          <g transform="translate(274,42)"><path class="spark s2" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" style="fill:var(--green)"/></g>
+          <g transform="translate(180,14)"><path class="spark s3" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" style="fill:var(--amber)"/></g>
+          <g>
+            <line x1="119" y1="124" x2="117" y2="168" stroke="#2f3e46" stroke-width="13" stroke-linecap="round"/>
+            <line x1="137" y1="124" x2="139" y2="168" stroke="#2f3e46" stroke-width="13" stroke-linecap="round"/>
+            <ellipse cx="113" cy="175" rx="11" ry="5" fill="#26332a"/>
+            <ellipse cx="143" cy="175" rx="11" ry="5" fill="#26332a"/>
+            <line x1="112" y1="82" x2="101" y2="112" stroke-width="12" stroke-linecap="round" style="stroke:var(--green)"/>
+            <line x1="101" y1="112" x2="99" y2="126" stroke="#c68642" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="99" cy="129" r="6" fill="#c68642"/>
+            <rect x="109" y="72" width="38" height="54" rx="13" style="fill:var(--green)"/>
+            <polygon points="119,72 137,72 128,87" style="fill:var(--amber)"/>
+            <circle cx="128" cy="96" r="2.2" fill="#ffffff" opacity=".8"/>
+            <circle cx="128" cy="108" r="2.2" fill="#ffffff" opacity=".8"/>
+            <rect x="110" y="118" width="36" height="8" rx="3" style="fill:var(--green-dark)"/>
+            <line x1="140" y1="84" x2="166" y2="100" stroke-width="12" stroke-linecap="round" style="stroke:var(--green)"/>
+            <circle cx="128" cy="50" r="20" fill="#c68642"/>
+            <path d="M108 46 a20 20 0 0 1 40 0 Z" fill="#26332a"/>
+            <circle cx="111" cy="53" r="4" fill="#b97a4a"/>
+            <circle cx="137" cy="52" r="3" fill="#26332a"/>
+            <line x1="132" y1="45" x2="141" y2="44" stroke="#26332a" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M133 61 q7 6 13 2" fill="none" stroke="#26332a" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="128" cy="60" r="4.5" fill="#f1948a" opacity=".5"/>
+            <g class="hs-fore-l">
+              <line x1="166" y1="100" x2="177" y2="107" stroke="#c68642" stroke-width="10" stroke-linecap="round"/>
+              <ellipse cx="179" cy="110" rx="9" ry="13" transform="rotate(-16 179 110)" fill="#c68642"/>
+            </g>
+          </g>
+          <g>
+            <path d="M214 96 h40 l9 74 h-58 Z" fill="#e09a26"/>
+            <ellipse cx="220" cy="175" rx="10" ry="5" fill="#7a3b2e"/>
+            <ellipse cx="248" cy="175" rx="10" ry="5" fill="#7a3b2e"/>
+            <line x1="248" y1="92" x2="260" y2="120" stroke="#e09a26" stroke-width="12" stroke-linecap="round"/>
+            <line x1="260" y1="120" x2="262" y2="134" stroke="#f2b183" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="262" cy="137" r="6" fill="#f2b183"/>
+            <line x1="224" y1="90" x2="196" y2="102" stroke="#e09a26" stroke-width="12" stroke-linecap="round"/>
+            <path d="M209 76 q25 -16 50 0 l7 36 q-32 12 -64 0 Z" fill="#a63d40"/>
+            <circle cx="234" cy="57" r="25" fill="#a63d40"/>
+            <ellipse cx="232" cy="59" rx="15" ry="17" fill="#f2b183"/>
+            <circle cx="224" cy="57" r="2.8" fill="#26332a"/>
+            <circle cx="236" cy="57" r="2.8" fill="#26332a"/>
+            <path d="M224 67 q6 5 12 1" fill="none" stroke="#26332a" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="220" cy="65" r="4" fill="#f1948a" opacity=".55"/>
+            <g class="hs-fore-r">
+              <line x1="196" y1="102" x2="185" y2="107" stroke="#f2b183" stroke-width="10" stroke-linecap="round"/>
+              <ellipse cx="183" cy="110" rx="9" ry="13" transform="rotate(16 183 110)" fill="#f2b183"/>
+              <path d="M176 100 q8 2 9 10" fill="none" stroke="#d98e54" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </g>
+          <g transform="translate(180,28)"><g class="hs-badge"><circle r="15" style="fill:var(--green)"/><path d="M-7 0 l5 5 l9 -10" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        </g>
       </svg>
       <h3 id="orderTitle">Order Confirmed!</h3>
       <p class="omsg" id="orderMsg"></p>

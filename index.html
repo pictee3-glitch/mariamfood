@@ -277,6 +277,12 @@ dialog::backdrop{background:rgba(8,20,12,.55)}
    the parcel -> carries it to the bike -> mounts -> rides off waving at viewer */
 .scene .hs-people{opacity:0;animation:hsPeople 5s cubic-bezier(.3,.15,.7,.85) infinite}
 @keyframes hsPeople{0%{opacity:0;transform:translateY(10px)}4%,21%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(10px)}}
+/* name-based customer: the class on the SVG root decides which ONE group
+   shows. !important + visibility + opacity together mean no keyframe,
+   animation fill or leftover inline style can resurrect the hidden group. */
+.scene.show-male #hsCustomerFemale,.scene.show-female #hsCustomerMale{display:none!important;visibility:hidden!important;opacity:0!important}
+.scene.show-male #hsCustomerMale,.scene.show-female #hsCustomerFemale{display:inline!important;visibility:visible!important;opacity:1!important}
+.scene #hsCustomerMale[hidden],.scene #hsCustomerFemale[hidden]{display:none!important;visibility:hidden!important;opacity:0!important}
 .scene .hs-fore-l{transform-box:view-box;transform-origin:166px 100px;animation:hsForeL 5s ease-in-out infinite}
 @keyframes hsForeL{0%,5%{transform:rotate(0)}8%{transform:rotate(-9deg)}11%{transform:rotate(2deg)}14%{transform:rotate(-9deg)}17%{transform:rotate(2deg)}20%,100%{transform:rotate(0)}}
 .scene .hs-fore-r{transform-box:view-box;transform-origin:196px 102px;animation:hsForeR 5s ease-in-out infinite}
@@ -646,7 +652,7 @@ button.sv:hover strong{color:var(--green)}
   <div class="obox" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
     <button class="x" id="orderClose" aria-label="Close">✕</button>
     <div id="orderSuccessView">
-      <svg class="scene" viewBox="0 0 360 212" aria-hidden="true">
+      <svg class="scene show-male" viewBox="0 0 360 212" aria-hidden="true">
         <circle cx="180" cy="102" r="88" style="fill:var(--green-soft)"/>
         <circle class="ring" cx="180" cy="102" r="88" fill="none" stroke-width="2" stroke-dasharray="4 10" opacity=".75" style="stroke:var(--amber)"/>
         <circle cx="86" cy="52" r="5" opacity=".65" style="fill:var(--amber)"/>
@@ -830,7 +836,7 @@ button.sv:hover strong{color:var(--green)}
               <path d="M176 100 q8 2 9 10" fill="none" stroke="#d98e54" stroke-width="3" stroke-linecap="round"/>
             </g>
           </g>
-          <g id="hsCustomerFemale" style="display:none">
+          <g id="hsCustomerFemale" style="display:none" hidden aria-hidden="true">
             <line x1="225" y1="124" x2="223" y2="168" stroke="#7b2d43" stroke-width="13" stroke-linecap="round"/>
             <line x1="243" y1="124" x2="245" y2="168" stroke="#6d2739" stroke-width="13" stroke-linecap="round"/>
             <ellipse cx="219" cy="175" rx="11" ry="5" fill="#8e2f32"/>
@@ -1446,8 +1452,25 @@ function showOrderResult(state){
  }else if(ok){
   var cname=lastOrder.payload.name,caddr=lastOrder.payload.address;
   var femaleCustomer=detectCustomerCharacter(cname)==="female";
-  document.getElementById("hsCustomerFemale").style.display=femaleCustomer?"":"none";
-  document.getElementById("hsCustomerMale").style.display=femaleCustomer?"none":"";
+  /* Reset BOTH customer groups from scratch on every success dialog,
+     whatever state the previous order left behind: root class, inline
+     display/visibility with !important, and the hidden attribute all
+     agree, so exactly one character can ever be visible. */
+  var scene=document.querySelector("#orderSuccessView .scene");
+  var maleGroup=document.getElementById("hsCustomerMale");
+  var femaleGroup=document.getElementById("hsCustomerFemale");
+  if(scene){
+   scene.classList.toggle("show-female",femaleCustomer);
+   scene.classList.toggle("show-male",!femaleCustomer);
+  }
+  femaleGroup.style.setProperty("display",femaleCustomer?"inline":"none","important");
+  femaleGroup.style.setProperty("visibility",femaleCustomer?"visible":"hidden","important");
+  maleGroup.style.setProperty("display",femaleCustomer?"none":"inline","important");
+  maleGroup.style.setProperty("visibility",femaleCustomer?"hidden":"visible","important");
+  if(femaleCustomer){femaleGroup.removeAttribute("hidden");maleGroup.setAttribute("hidden","");}
+  else{maleGroup.removeAttribute("hidden");femaleGroup.setAttribute("hidden","");}
+  femaleGroup.setAttribute("aria-hidden",femaleCustomer?"false":"true");
+  maleGroup.setAttribute("aria-hidden",femaleCustomer?"true":"false");
   document.getElementById("orderTitle").textContent=t("অর্ডার সফল হয়েছে!","Order Confirmed!");
   document.getElementById("orderMsg").textContent=t(
    "ধন্যবাদ, "+cname+"! আপনার পার্সেলটি "+caddr+"-এর দিকে রওনা হচ্ছে",

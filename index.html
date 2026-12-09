@@ -251,6 +251,69 @@ dialog::backdrop{background:rgba(8,20,12,.55)}
 .mbox .x{position:absolute;top:14px;right:14px}
 .toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--toast-bg);color:#eaf6ee;padding:12px 24px;border-radius:999px;font-weight:600;z-index:120;transition:transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.28);max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0)}
+/* order submit + confirmation scene */
+.btn[disabled]{opacity:.75;cursor:wait}
+.btn .spin{width:18px;height:18px;flex:none;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.obox{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;max-width:440px;width:100%;max-height:92dvh;overflow:auto;padding:22px 22px 24px;position:relative;box-shadow:var(--shadow);text-align:center}
+.obox .x{position:absolute;top:12px;right:12px;z-index:2}
+.obox h3{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.42rem;line-height:1.35;font-weight:800;margin:6px 8px 6px}
+.obox p{color:var(--mut);margin:0 0 6px;line-height:1.55}
+.obox .omsg{color:var(--ink);font-size:1.05rem;font-weight:600;margin:0 4px 8px}
+.obox .ototal{font-weight:700;color:var(--green);font-size:1.05rem;margin-bottom:16px}
+.obox .dlg-actions{justify-content:center;margin-top:14px}
+.obox .dlg-actions .btn{flex:1 1 auto}
+.wa-alt{background:var(--card)!important;border:1.5px solid var(--wa)!important;color:var(--wa-dark)!important}
+.wa-alt:hover{background:var(--green-soft)!important}
+@media (prefers-color-scheme: dark){.wa-alt{color:#5fd68f!important}}
+.fail-ic{width:72px;height:72px;margin:14px auto 6px;border-radius:50%;background:var(--amber);color:#3a2703;display:grid;place-items:center;font-size:38px;font-weight:800;font-family:"Baloo Da 2","Hind Siliguri",sans-serif}
+.scene{width:100%;max-width:380px;height:auto;margin:0 auto;display:block}
+.scene .ring{transform-box:fill-box;transform-origin:center;animation:ringSpin 26s linear infinite}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+.scene .road{animation:roadMove 1.1s linear infinite}
+@keyframes roadMove{to{stroke-dashoffset:-24}}
+.scene .handshake{opacity:0;animation:hsScene 5.4s linear infinite}
+@keyframes hsScene{
+ 0%{opacity:0;transform:translateY(14px) scale(.92)}
+ 7%{opacity:1;transform:none}
+ 40%{opacity:1;transform:none}
+ 47%,100%{opacity:0;transform:translateY(14px) scale(.92)}
+}
+.scene .hs-shake{animation:hsShake 5.4s ease-in-out infinite}
+@keyframes hsShake{
+ 0%,10%{transform:translateY(0)}
+ 15%{transform:translateY(-8px)}20%{transform:translateY(1px)}
+ 25%{transform:translateY(-8px)}30%{transform:translateY(1px)}
+ 35%{transform:translateY(-6px)}40%,100%{transform:translateY(0)}
+}
+.scene .spark{transform-box:fill-box;transform-origin:center;opacity:0;animation:sparkPop 5.4s ease-in-out infinite}
+.scene .spark.s2{animation-delay:.18s}.scene .spark.s3{animation-delay:.36s}
+@keyframes sparkPop{
+ 0%,9%{opacity:0;transform:scale(.3) rotate(0deg)}
+ 16%{opacity:1;transform:scale(1.15) rotate(20deg)}
+ 24%{opacity:1;transform:scale(.85) rotate(35deg)}
+ 32%{opacity:1;transform:scale(1.1) rotate(50deg)}
+ 42%,100%{opacity:0;transform:scale(.4) rotate(70deg)}
+}
+.scene .walk-bg{opacity:0;animation:walkBg 5.4s linear infinite}
+@keyframes walkBg{0%,45%{opacity:0}52%,90%{opacity:1}97%,100%{opacity:0}}
+.scene .boy{opacity:0;animation:boyWalk 5.4s linear infinite}
+@keyframes boyWalk{
+ 0%,45%{opacity:0;transform:translateX(-196px)}
+ 48%{opacity:1;transform:translateX(-178px)}
+ 90%{opacity:1;transform:translateX(168px)}
+ 96%,100%{opacity:0;transform:translateX(198px)}
+}
+.scene .boy-bob{animation:boyBob .28s ease-in-out infinite alternate}
+@keyframes boyBob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+.scene .wheel{transform-box:fill-box;transform-origin:center;animation:wheelSpin .45s linear infinite}
+@keyframes wheelSpin{to{transform:rotate(360deg)}}
+.scene .dust{transform-box:fill-box;transform-origin:center;animation:dustPuff .76s ease-out infinite}
+.scene .dust.d2{animation-delay:.38s}
+@keyframes dustPuff{0%{opacity:.55;transform:scale(.5)}100%{opacity:0;transform:scale(1.5) translateX(-8px)}}
+.scene .speed{animation:speedLine .5s ease-in-out infinite alternate}
+.scene .speed.sp2{animation-delay:.16s}.scene .speed.sp3{animation-delay:.3s}
+@keyframes speedLine{from{opacity:.15;transform:translateX(6px)}to{opacity:.8;transform:translateX(-6px)}}
 @media(max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}.trustgrid{grid-template-columns:1fr 290px 1fr}.foot{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:820px){
  header.site-head{position:static}
@@ -308,7 +371,7 @@ button.sv:hover strong{color:var(--green)}
 .catcount{position:absolute;top:10px;right:10px;background:var(--green-soft);color:var(--green);font-size:.78rem;font-weight:700;min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
 @media(max-width:820px){.services{grid-template-columns:1fr 1fr}.offers{padding:16px 12px 18px}}
 @media(max-width:430px){.services{grid-template-columns:1fr}}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.overlay,.toast,.slide img{transition:none}.drawer.on{animation:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.overlay,.toast,.slide img{transition:none}.drawer.on{animation:none}.scene *{animation:none!important}.scene .handshake,.scene .spark,.scene .walk-bg{opacity:0}.scene .boy{opacity:1;transform:none}.btn .spin{animation:none}}
 </style>
 </head>
 <body>
@@ -510,7 +573,7 @@ button.sv:hover strong{color:var(--green)}
       <label><input type="radio" name="payMethod" value="Nagad" aria-label="Nagad"><span>Nagad</span></label>
     </div>
     <textarea id="custNote" rows="2" placeholder="Special Note (optional)"></textarea>
-    <a class="btn wa-btn" id="waOrderBtn" href="https://wa.me/8801711126126" target="_blank" rel="noopener">Send Order on WhatsApp</a>
+    <button class="btn" id="placeOrderBtn" type="button">Place Order</button>
     <button class="btn copybtn" id="orderBtn">Copy Order Details</button>
     <p class="copied" id="copied"></p>
   </div>
@@ -533,7 +596,7 @@ button.sv:hover strong{color:var(--green)}
       <label><input type="radio" name="buyPayMethod" value="Nagad" aria-label="Nagad"><span>Nagad</span></label>
     </div>
     <textarea id="buyNote" rows="2" placeholder="Special Note (optional)"></textarea>
-    <a class="btn wa-btn" id="buyWaBtn" href="https://wa.me/8801711126126" target="_blank" rel="noopener">Send Order on WhatsApp</a>
+    <button class="btn" id="buyPlaceOrderBtn" type="button">Place Order</button>
     <button class="btn copybtn" id="buyCopyBtn">Copy Order Details</button>
     <p class="copied" id="buyCopied"></p>
   </div>
@@ -563,10 +626,112 @@ button.sv:hover strong{color:var(--green)}
     </div>
   </div>
 </dialog>
+<div class="modal" id="orderModal">
+  <div class="obox" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+    <button class="x" id="orderClose" aria-label="Close">✕</button>
+    <div id="orderSuccessView">
+      <svg class="scene" viewBox="0 0 360 212" aria-hidden="true">
+        <circle cx="180" cy="102" r="88" style="fill:var(--green-soft)"/>
+        <circle class="ring" cx="180" cy="102" r="88" fill="none" stroke-width="2" stroke-dasharray="4 10" opacity=".75" style="stroke:var(--amber)"/>
+        <circle cx="86" cy="52" r="5" opacity=".65" style="fill:var(--amber)"/>
+        <circle cx="278" cy="44" r="4" opacity=".55" style="fill:var(--green)"/>
+        <circle cx="300" cy="86" r="3.5" opacity=".6" style="fill:var(--amber)"/>
+        <g class="walk-bg">
+          <rect x="24" y="128" width="54" height="48" rx="4" style="fill:var(--card);stroke:var(--line)"/>
+          <polygon points="17,131 51,103 85,131" style="fill:var(--green)"/>
+          <rect x="43" y="147" width="16" height="29" rx="3" style="fill:var(--amber)"/>
+          <rect x="64" y="139" width="10" height="10" rx="2" style="fill:var(--amber)" opacity=".75"/>
+          <rect x="312" y="146" width="8" height="30" rx="3" fill="#8a5a33"/>
+          <circle cx="316" cy="126" r="22" style="fill:var(--green)" opacity=".9"/>
+          <circle cx="297" cy="140" r="15" style="fill:var(--green)" opacity=".75"/>
+          <circle cx="335" cy="140" r="15" style="fill:var(--green)" opacity=".75"/>
+        </g>
+        <line x1="18" y1="184" x2="342" y2="184" stroke-width="3" stroke-linecap="round" opacity=".55" style="stroke:var(--green)"/>
+        <line class="road" x1="28" y1="197" x2="332" y2="197" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 10" opacity=".8" style="stroke:var(--amber)"/>
+        <g class="handshake">
+          <g transform="translate(180,34)"><path class="spark" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" style="fill:var(--amber)"/></g>
+          <g transform="translate(112,50)"><path class="spark s2" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" style="fill:var(--green)"/></g>
+          <g transform="translate(250,48)"><path class="spark s3" d="M0 -10 L2.6 -2.6 L10 0 L2.6 2.6 L0 10 L-2.6 2.6 L-10 0 L-2.6 -2.6 Z" style="fill:var(--amber)"/></g>
+          <g class="hs-shake">
+            <path d="M146 68 q34 -24 68 0" fill="none" stroke-width="4" stroke-linecap="round" opacity=".65" style="stroke:var(--green)"/>
+            <polygon points="34,74 116,90 108,126 30,114" style="fill:var(--green)"/>
+            <polygon points="100,88 118,91 110,127 92,124" style="fill:var(--amber)"/>
+            <line x1="108" y1="108" x2="160" y2="110" stroke="#e8a06a" stroke-width="27" stroke-linecap="round"/>
+            <polygon points="326,74 244,90 252,126 330,114" style="fill:var(--amber)"/>
+            <polygon points="260,88 242,91 250,127 268,124" style="fill:var(--green)"/>
+            <line x1="252" y1="108" x2="200" y2="110" stroke="#b97a4a" stroke-width="27" stroke-linecap="round"/>
+            <ellipse cx="169" cy="110" rx="21" ry="31" transform="rotate(-16 169 110)" fill="#f2b183" stroke="rgba(0,0,0,.08)"/>
+            <ellipse cx="192" cy="110" rx="21" ry="31" transform="rotate(16 192 110)" fill="#c68642" stroke="rgba(0,0,0,.08)"/>
+            <path d="M163 88 q16 4 15 20" fill="none" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/>
+            <path d="M178 84 q16 6 14 24" fill="none" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/>
+            <path d="M193 88 q14 6 11 20" fill="none" stroke="#a96a35" stroke-width="5" stroke-linecap="round"/>
+            <path d="M152 100 q-9 15 4 25" fill="none" stroke="#d98e54" stroke-width="6" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g class="boy"><g class="boy-bob">
+          <line class="speed" x1="38" y1="92" x2="72" y2="92" stroke-width="5" stroke-linecap="round" style="stroke:var(--amber)"/>
+          <line class="speed sp2" x1="28" y1="112" x2="68" y2="112" stroke-width="5" stroke-linecap="round" style="stroke:var(--green)"/>
+          <line class="speed sp3" x1="42" y1="132" x2="74" y2="132" stroke-width="5" stroke-linecap="round" style="stroke:var(--amber)"/>
+          <ellipse class="dust" cx="104" cy="176" rx="14" ry="5" fill="#c9d4c9"/>
+          <ellipse class="dust d2" cx="86" cy="164" rx="10" ry="4" fill="#c9d4c9"/>
+          <line x1="150" y1="148" x2="112" y2="155" stroke="#9aa7a0" stroke-width="7" stroke-linecap="round"/>
+          <g class="wheel"><circle cx="128" cy="162" r="20" fill="none" stroke="#26332a" stroke-width="7"/><path d="M128 144 v36 M110 162 h36 M115 149 l26 26 M141 149 l-26 26" stroke="#9aa7a0" stroke-width="3"/><circle cx="128" cy="162" r="5" style="fill:var(--amber)"/></g>
+          <g class="wheel"><circle cx="238" cy="162" r="20" fill="none" stroke="#26332a" stroke-width="7"/><path d="M238 144 v36 M220 162 h36 M225 149 l26 26 M251 149 l-26 26" stroke="#9aa7a0" stroke-width="3"/><circle cx="238" cy="162" r="5" style="fill:var(--amber)"/></g>
+          <path d="M128 162 L166 120 L204 126 L238 162" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--green)"/>
+          <line x1="238" y1="162" x2="228" y2="96" stroke="#7d8b82" stroke-width="6" stroke-linecap="round"/>
+          <rect x="162" y="132" width="34" height="22" rx="6" fill="#3c4a42"/>
+          <ellipse cx="198" cy="118" rx="23" ry="11" transform="rotate(-8 198 118)" style="fill:var(--green)"/>
+          <rect x="146" y="106" width="42" height="10" rx="5" fill="#26332a"/>
+          <path d="M228 98 q-4 -14 -20 -13" fill="none" stroke="#26332a" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="235" cy="106" r="8" style="fill:var(--amber)" stroke="#b97a0e" stroke-width="2"/>
+          <rect x="90" y="72" width="60" height="54" rx="7" fill="#e3ac67" stroke="#b97a0e" stroke-width="2"/>
+          <line x1="90" y1="84" x2="150" y2="84" stroke="#b97a0e" stroke-width="2"/>
+          <rect x="114" y="72" width="10" height="54" fill="#f0c98a" opacity=".8"/>
+          <rect x="96" y="90" width="48" height="29" rx="3" fill="#ffffff" stroke="#d9b878"/>
+          <text id="parcelName" x="120" y="103" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8a5a12" font-family="Hind Siliguri,sans-serif"></text>
+          <text id="parcelAddr" x="120" y="114" text-anchor="middle" font-size="6.5" fill="#8a7a5c" font-family="Hind Siliguri,sans-serif"></text>
+          <line x1="150" y1="118" x2="162" y2="112" stroke="#7d8b82" stroke-width="5" stroke-linecap="round"/>
+          <line x1="168" y1="104" x2="193" y2="123" stroke="#2f5578" stroke-width="14" stroke-linecap="round"/>
+          <line x1="193" y1="123" x2="187" y2="148" stroke="#23405c" stroke-width="11" stroke-linecap="round"/>
+          <ellipse cx="192" cy="152" rx="11" ry="5" style="fill:var(--amber)"/>
+          <line x1="166" y1="106" x2="196" y2="72" stroke-width="27" stroke-linecap="round" style="stroke:var(--green)"/>
+          <polygon points="188,62 204,68 196,82" style="fill:var(--amber)"/>
+          <line x1="196" y1="74" x2="213" y2="88" stroke-width="13" stroke-linecap="round" style="stroke:var(--green)"/>
+          <line x1="213" y1="88" x2="211" y2="86" stroke="#f2b183" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="210" cy="85" r="6" fill="#f2b183"/>
+          <circle cx="209" cy="52" r="24" fill="#f2b183"/>
+          <path d="M185 50 a24 24 0 0 1 48 0 Z" style="fill:var(--green)"/>
+          <path d="M201 28 a24 24 0 0 1 14 6 l-4 16 h-8 Z" style="fill:var(--amber)"/>
+          <ellipse cx="228" cy="51" rx="13" ry="5" fill="#26332a" opacity=".85"/>
+          <path d="M192 50 q-2 14 8 20" fill="none" stroke="#26332a" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="217" cy="58" r="3.2" fill="#26332a"/>
+          <path d="M212 67 q7 6 14 1" fill="none" stroke="#26332a" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="206" cy="66" r="5" fill="#f1948a" opacity=".55"/>
+        </g></g>
+      </svg>
+      <h3 id="orderTitle">Order Confirmed!</h3>
+      <p class="omsg" id="orderMsg"></p>
+      <p class="ototal" id="orderTotal"></p>
+      <div class="dlg-actions">
+        <a class="btn wa-alt" id="orderWaBtn" href="https://wa.me/8801711126126" target="_blank" rel="noopener">Also send this order on WhatsApp</a>
+        <button class="btn" id="orderContinueBtn" type="button">Continue Shopping</button>
+      </div>
+    </div>
+    <div id="orderFailView" hidden>
+      <div class="fail-ic" aria-hidden="true">!</div>
+      <h3 id="orderFailTitle">We couldn't send your order</h3>
+      <p id="orderFailText">There seems to be a network problem. Please send your order on WhatsApp instead — all your details are ready.</p>
+      <div class="dlg-actions">
+        <a class="btn wa-btn" id="orderFailWaBtn" href="https://wa.me/8801711126126" target="_blank" rel="noopener">Send Order on WhatsApp</a>
+        <button class="btn copybtn" id="orderRetryBtn" type="button" style="margin-top:0">Try Again</button>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
-const WEBHOOK_URL = "";
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxbo9AAfuhyH9OIlfCAPESoo71uGowLQEA_wyG-PbYWYoqLTYGpeFvZU7MOpP5FoN_4/exec";
 var LANG="en";
 function t(bn,en){return LANG==="en"?en:bn}
 /* [বাংলা, English] pairs for every static text on the page */
@@ -655,7 +820,7 @@ var PAIRS=[
 ["অর্ডার ট্র্যাকিং","Order Tracking"],["পেমেন্ট","Payment"],["শিপিং","Shipping"],["জিজ্ঞাসা","FAQ"],
 ["ক্রেতা নীতি","Consumer Policy"],["হ্যাপি রিটার্ন","Happy Return"],["রিফান্ড নীতি","Refund Policy"],
 ["এক্সচেঞ্জ","Exchange"],["বাতিলকরণ","Cancellation"],["প্রি-অর্ডার","Pre-Order"],["অতিরিক্ত ছাড়","Extra Discount"],
-["অর্ডার সারাংশ","Order Summary"],["পেমেন্ট মাধ্যম","Payment Method"],
+["অর্ডার সারাংশ","Order Summary"],["পেমেন্ট মাধ্যম","Payment Method"],["অর্ডার করুন","Place Order"],
 ["ক্যাশ অন ডেলিভারি","Cash on Delivery"],["বিশেষ নোট (ঐচ্ছিক)","Special Note (optional)"],
 ["WhatsApp-এ যোগাযোগ করুন","Contact on WhatsApp"],
 ["পাইকারি ও কর্পোরেট","Wholesale & Corporate"],["যোগাযোগ","Contact"],
@@ -675,7 +840,7 @@ var PAIRS=[
 ];
 var TO_EN={},TO_BN={};
 PAIRS.forEach(function(p){TO_EN[p[0]]=p[1];TO_BN[p[1]]=p[0]});
-function inDynamic(el){return el.closest&&el.closest("#grid,#offerGrid,#cats,#catNav,#items,#buyItems,#mbox,#summaryLines,#buySummaryLines,#imbox")}
+function inDynamic(el){return el.closest&&el.closest("#grid,#offerGrid,#cats,#catNav,#items,#buyItems,#mbox,#summaryLines,#buySummaryLines,#imbox,#orderModal")}
 function applyLang(l){
  LANG=l;
  document.documentElement.lang=l;
@@ -929,7 +1094,7 @@ function openDrawer(){buyDrawer.classList.remove("on");drawer.classList.add("on"
 function closeDrawer(){drawer.classList.remove("on");if(!buyDrawer.classList.contains("on"))overlay.classList.remove("on");if(!modal.classList.contains("on")&&!buyDrawer.classList.contains("on"))document.body.style.overflow=""}
 function openBuyDrawer(){drawer.classList.remove("on");buyDrawer.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden"}
 function closeBuyDrawer(){buyDrawer.classList.remove("on");if(!drawer.classList.contains("on"))overlay.classList.remove("on");if(!modal.classList.contains("on")&&!drawer.classList.contains("on"))document.body.style.overflow=""}
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeModal();closeInfo();closeDrawer();closeBuyDrawer()}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeModal();closeInfo();closeDrawer();closeBuyDrawer();closeOrderModal()}});
 document.getElementById("cartBtn").onclick=openDrawer;
 document.getElementById("floatCart").onclick=openDrawer;
 document.getElementById("closeDrawer").onclick=closeDrawer;
@@ -965,7 +1130,7 @@ function renderBuy(){
   +'<span class="p">'+fmt(buyItem.price)+'</span>'
   +'<div class="qty"><button onclick="buyQty(-1)" aria-label="−">−</button><b>'+buyItem.qty+'</b><button onclick="buyQty(1)" aria-label="+">+</button></div>'
   +'</div></div>'+opts
-  +'<p class="note" style="margin-top:14px">'+t("নাম, মোবাইল নম্বর ও ঠিকানা দিয়ে WhatsApp-এ অর্ডার পাঠান।","Enter your name, mobile number and address, then send the order on WhatsApp.")+'</p>';
+  +'<p class="note" style="margin-top:14px">'+t("নাম, মোবাইল নম্বর ও ঠিকানা দিয়ে অর্ডার নিশ্চিত করুন।","Enter your name, mobile number and address, then place your order.")+'</p>';
 }
 function buyQty(d){if(!buyItem)return;buyItem.qty=Math.max(1,buyItem.qty+d);renderBuy()}
 function buyVariant(i){
@@ -1006,61 +1171,124 @@ function buildOrderText(){
  if(nt)lines.push(t("বিশেষ নোট: ","Special Note: ")+nt);
  return lines.join("\n");
 }
-function sendWebhook(orderText,customer,items,total){
- if(!WEBHOOK_URL)return;
- try{
-  var payload={
-   source:"Mariam Food website",
-   timestamp:new Date().toISOString(),
-   customer:customer,
-   items:items,
-   total:total,
-   currency:"BDT",
-   order_text:orderText
-  };
-  fetch(WEBHOOK_URL,{
-   method:"POST",
-   mode:"no-cors",
-   headers:{"Content-Type":"text/plain;charset=utf-8"},
-   body:JSON.stringify(payload),
-   keepalive:true
-  }).catch(function(){});
- }catch(e){}
+/* real order submit: POST to the Google Sheet webhook (Apps Script).
+   text/plain avoids a CORS preflight; fetch follows the 302 redirect. */
+var orderModal=document.getElementById("orderModal");
+var lastOrder=null,orderSubmitting=false;
+function orderItemsText(list,pay,note){
+ var lines=list.map(function(it){
+   return pName(P[it.pid])+(it.label?" ("+dispLabel(it.label)+")":"")+" × "+it.qty;
+ });
+ lines.push("Payment Method: "+pay);
+ if(note)lines.push("Special Note: "+note);
+ return lines.join("\n");
 }
-function sendOrderWebhook(orderText){
- sendWebhook(orderText,{
-    name:document.getElementById("custName").value.trim(),
-    phone:document.getElementById("custPhone").value.trim(),
-    address:document.getElementById("custAddr").value.trim(),
-    payment_method:payMethod("payMethod"),
-    special_note:document.getElementById("custNote").value.trim()
-   },Object.keys(cart).map(function(k){
-    var it=cart[k];
-    return{
-     name:pName(P[it.pid]),
-     variant:it.label?dispLabel(it.label):"",
-     unit_price:it.price,
-     quantity:it.qty,
-     subtotal:it.price*it.qty
-    };
-   }),cartTotals().total);
+function collectOrder(kind){
+ var buy=kind==="buy";
+ var list=buy?[buyItem]:Object.keys(cart).map(function(k){return cart[k]});
+ var pay=payMethod(buy?"buyPayMethod":"payMethod");
+ var note=document.getElementById(buy?"buyNote":"custNote").value.trim();
+ var total=buy?buyItem.price*buyItem.qty:cartTotals().total;
+ return{
+  kind:kind,
+  payload:{
+   name:document.getElementById(buy?"buyName":"custName").value.trim(),
+   phone:document.getElementById(buy?"buyPhone":"custPhone").value.trim(),
+   address:document.getElementById(buy?"buyAddr":"custAddr").value.trim(),
+   items:orderItemsText(list,pay,note),
+   total:total
+  },
+  total:total,pay:pay,
+  waText:buy?buildBuyOrderText():buildOrderText()
+ };
 }
-function sendBuyWebhook(orderText){
- if(!buyItem)return;
- sendWebhook(orderText,{
-    name:document.getElementById("buyName").value.trim(),
-    phone:document.getElementById("buyPhone").value.trim(),
-    address:document.getElementById("buyAddr").value.trim(),
-    payment_method:payMethod("buyPayMethod"),
-    special_note:document.getElementById("buyNote").value.trim()
-   },[{
-     name:pName(P[buyItem.pid]),
-     variant:buyItem.label?dispLabel(buyItem.label):"",
-     unit_price:buyItem.price,
-     quantity:buyItem.qty,
-     subtotal:buyItem.price*buyItem.qty
-   }],buyItem.price*buyItem.qty);
+function setSubmitLoading(btn,on){
+ btn.disabled=on;
+ btn.innerHTML=on?'<span class="spin" aria-hidden="true"></span>'+t("অর্ডার পাঠানো হচ্ছে…","Sending your order…"):t("অর্ডার করুন","Place Order");
 }
+function postOrder(order){
+ var ctrl=("AbortController" in window)?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort()},25000):null;
+ return fetch(WEBHOOK_URL,{
+  method:"POST",
+  headers:{"Content-Type":"text/plain;charset=utf-8"},
+  body:JSON.stringify(order.payload),
+  signal:ctrl?ctrl.signal:undefined
+ }).then(function(res){
+  if(timer)clearTimeout(timer);
+  if(!res.ok)throw new Error("HTTP "+res.status);
+ }).catch(function(err){
+  if(timer)clearTimeout(timer);
+  throw err;
+ });
+}
+function showOrderResult(ok){
+ var waHref="https://wa.me/8801711126126?text="+encodeURIComponent(lastOrder.waText||"");
+ document.getElementById("orderSuccessView").hidden=!ok;
+ document.getElementById("orderFailView").hidden=ok;
+ if(ok){
+  var cname=lastOrder.payload.name,caddr=lastOrder.payload.address;
+  document.getElementById("orderTitle").textContent=t("অর্ডার সফল হয়েছে!","Order Confirmed!");
+  document.getElementById("orderMsg").textContent=t(
+   "ধন্যবাদ, "+cname+"! আপনার পার্সেলটি "+caddr+"-এর দিকে রওনা হচ্ছে",
+   "Thank you, "+cname+"! Your parcel is on its way to "+caddr);
+  var pn=document.getElementById("parcelName"),pa=document.getElementById("parcelAddr");
+  pn.textContent=cname.length>18?cname.slice(0,17)+"…":cname;
+  pn.setAttribute("font-size",cname.length<=10?"10.5":cname.length<=15?"9":"7.5");
+  if(cname.length>11)pn.setAttribute("textLength","44");else pn.removeAttribute("textLength");
+  pa.textContent=caddr.length>26?caddr.slice(0,25)+"…":caddr;
+  if(caddr.length>14)pa.setAttribute("textLength","44");else pa.removeAttribute("textLength");
+  document.getElementById("orderTotal").textContent=t("সর্বমোট: ","Total: ")+fmt(lastOrder.total)+" · "+payLabel(lastOrder.pay);
+  var wa=document.getElementById("orderWaBtn");
+  wa.href=waHref;
+  wa.textContent=t("WhatsApp-এও অর্ডারটি পাঠান","Also send this order on WhatsApp");
+  document.getElementById("orderContinueBtn").textContent=t("কেনাকাটা চালিয়ে যান","Continue Shopping");
+ }else{
+  document.getElementById("orderFailTitle").textContent=t("অর্ডারটি পাঠানো যায়নি","We couldn't send your order");
+  document.getElementById("orderFailText").textContent=t("নেটওয়ার্কে সমস্যা হয়েছে মনে হচ্ছে। WhatsApp-এ অর্ডারটি পাঠান — আপনার সব তথ্য তৈরি আছে।","There seems to be a network problem. Please send your order on WhatsApp instead — all your details are ready.");
+  var fwa=document.getElementById("orderFailWaBtn");
+  fwa.href=waHref;
+  fwa.textContent=t("WhatsApp-এ অর্ডার পাঠান","Send Order on WhatsApp");
+  document.getElementById("orderRetryBtn").textContent=t("আবার চেষ্টা করুন","Try Again");
+ }
+ document.getElementById("orderClose").setAttribute("aria-label",t("বন্ধ করুন","Close"));
+ closeDrawer();closeBuyDrawer();
+ orderModal.classList.add("on");document.body.style.overflow="hidden";
+}
+function closeOrderModal(){
+ orderModal.classList.remove("on");
+ if(!modal.classList.contains("on")&&!drawer.classList.contains("on")&&!buyDrawer.classList.contains("on"))document.body.style.overflow="";
+}
+function submitOrder(kind,btn){
+ if(orderSubmitting)return;
+ var order=collectOrder(kind);
+ lastOrder=order;orderSubmitting=true;setSubmitLoading(btn,true);
+ postOrder(order).then(function(){
+  orderSubmitting=false;setSubmitLoading(btn,false);
+  if(kind==="cart"){cart={};updateCart()}
+  showOrderResult(true);
+ },function(){
+  orderSubmitting=false;setSubmitLoading(btn,false);
+  showOrderResult(false);
+ });
+}
+document.getElementById("orderClose").onclick=closeOrderModal;
+document.getElementById("orderContinueBtn").onclick=closeOrderModal;
+orderModal.addEventListener("click",function(e){if(e.target===orderModal)closeOrderModal()});
+document.getElementById("orderRetryBtn").onclick=function(){
+ if(!lastOrder||orderSubmitting)return;
+ var btn=this;orderSubmitting=true;btn.disabled=true;
+ btn.textContent=t("অর্ডার পাঠানো হচ্ছে…","Sending your order…");
+ postOrder(lastOrder).then(function(){
+  orderSubmitting=false;btn.disabled=false;
+  if(lastOrder.kind==="cart"){cart={};updateCart()}
+  showOrderResult(true);
+ },function(){
+  orderSubmitting=false;btn.disabled=false;
+  btn.textContent=t("আবার চেষ্টা করুন","Try Again");
+  toast(t("আবারও পাঠানো যায়নি — WhatsApp-এ পাঠান","Still couldn't send — please use WhatsApp"));
+ });
+};
 function validateFields(nameId,phoneId,addrId){
  var fields=[[nameId,t("আপনার নাম লিখুন","Please enter your name")],
              [phoneId,t("মোবাইল নম্বর লিখুন","Please enter your mobile number")],
@@ -1077,12 +1305,10 @@ function validateFields(nameId,phoneId,addrId){
 }
 function validateOrder(){return validateFields("custName","custPhone","custAddr")}
 function validateBuyOrder(){return validateFields("buyName","buyPhone","buyAddr")}
-document.getElementById("waOrderBtn").onclick=function(e){
- var text=buildOrderText();
- if(!text){e.preventDefault();toast(t("আগে কার্টে পণ্য যোগ করুন","Please add products to your cart first"));return}
- if(!validateOrder()){e.preventDefault();return}
- sendOrderWebhook(text);
- this.href="https://wa.me/8801711126126?text="+encodeURIComponent(text);
+document.getElementById("placeOrderBtn").onclick=function(){
+ if(!Object.keys(cart).length){toast(t("আগে কার্টে পণ্য যোগ করুন","Please add products to your cart first"));return}
+ if(!validateOrder())return;
+ submitOrder("cart",this);
 };
 function copyOrderText(text,copiedId){
  function done(){document.getElementById(copiedId).textContent=t("✓ অর্ডারের তথ্য কপি হয়েছে — WhatsApp-এ পেস্ট করে পাঠান।","✓ Order details copied — paste them into WhatsApp.")}
@@ -1101,12 +1327,10 @@ document.getElementById("orderBtn").onclick=function(){
  if(!validateOrder())return;
  copyOrderText(text,"copied");
 };
-document.getElementById("buyWaBtn").onclick=function(e){
- var text=buildBuyOrderText();
- if(!text){e.preventDefault();return}
- if(!validateBuyOrder()){e.preventDefault();return}
- sendBuyWebhook(text);
- this.href="https://wa.me/8801711126126?text="+encodeURIComponent(text);
+document.getElementById("buyPlaceOrderBtn").onclick=function(){
+ if(!buyItem)return;
+ if(!validateBuyOrder())return;
+ submitOrder("buy",this);
 };
 document.getElementById("buyCopyBtn").onclick=function(){
  var text=buildBuyOrderText();

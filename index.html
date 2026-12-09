@@ -1436,8 +1436,13 @@ function detectCustomerCharacter(name){
  return "male";
 }
 /* Spoken confirmation on a successful order (client-side SpeechSynthesis):
-   Bengali voice if the device has one, otherwise an English voice. Silent
-   no-op when the API or any suitable voice is unavailable. */
+   ALWAYS the Bangla sentence with lang "bn-BD", even on phones/browsers set
+   to English — a Bengali voice is selected explicitly when one exists, and
+   when none is listed the Bangla sentence is still spoken with the default
+   voice (many Android/Google TTS engines synthesize bn-BD on request).
+   Name and address are inserted exactly as typed. Only if speechSynthesis
+   itself errors out does it fall back to the English sentence; with no
+   speech API at all it stays silent and never affects the dialog. */
 var speechToken=0;
 function stopOrderSpeech(){
  speechToken++;
@@ -1451,13 +1456,24 @@ function speakOrderConfirmation(name,address){
   if(!("speechSynthesis" in window)||!window.speechSynthesis||
      typeof SpeechSynthesisUtterance==="undefined")return;
   var synth=window.speechSynthesis;
-  var done=false;
+  var done=false,fallbackDone=false,enVoice=null;
+  function speakEnglishFallback(){
+   if(fallbackDone||token!==speechToken)return;
+   fallbackDone=true;
+   try{
+    var utterance=new SpeechSynthesisUtterance(
+     "Thank you, "+name+"! Your order is confirmed. Your parcel is on its way to "+address+".");
+    utterance.lang=(enVoice&&enVoice.lang)||"en-US";
+    if(enVoice)utterance.voice=enVoice;
+    synth.speak(utterance);
+   }catch(e){}
+  }
   function speakWith(voices){
    if(done||token!==speechToken)return;
    done=true;
    try{
-    if(!voices||!voices.length)return;
-    var bnVoice=null,enVoice=null;
+    var bnVoice=null;
+    voices=voices||[];
     for(var i=0;i<voices.length;i++){
      var lang=((voices[i]&&voices[i].lang)||"").toLowerCase().replace(/_/g,"-");
      if(lang==="bn"||lang.indexOf("bn-")===0){
@@ -1466,23 +1482,23 @@ function speakOrderConfirmation(name,address){
       if(!enVoice||lang==="en-us")enVoice=voices[i];
      }
     }
-    var utterance;
-    if(bnVoice){
-     utterance=new SpeechSynthesisUtterance(
-      "ধন্যবাদ, "+name+"! আপনার অর্ডারটি কনফার্ম হয়েছে। পার্সেলটি "+address+"-এর দিকে রওনা হচ্ছে।");
-     utterance.lang="bn-BD";
-     utterance.voice=bnVoice;
-    }else if(enVoice){
-     utterance=new SpeechSynthesisUtterance(
-      "Thank you, "+name+"! Your order is confirmed. Your parcel is on its way to "+address+".");
-     utterance.lang=enVoice.lang||"en-US";
-     utterance.voice=enVoice;
-    }else{
-     return;
-    }
+    var utterance=new SpeechSynthesisUtterance(
+     "ধন্যবাদ, "+name+"! আপনার অর্ডারটি কনফার্ম হয়েছে। পার্সেলটি "+address+"-এর দিকে রওনা হচ্ছে।");
+    utterance.lang="bn-BD";
+    if(bnVoice)utterance.voice=bnVoice;
+    utterance.onerror=function(ev){
+     var err=ev&&ev.error;
+     /* Canceled/interrupted means the dialog closed or a newer order
+        superseded this one — never fall back then. Any other error
+        (e.g. language/voice unavailable) falls back to English. */
+     if(err==="canceled"||err==="cancelled"||err==="interrupted")return;
+     speakEnglishFallback();
+    };
     try{synth.cancel()}catch(e){}
     synth.speak(utterance);
-   }catch(e){}
+   }catch(e){
+    speakEnglishFallback();
+   }
   }
   var voices=[];
   try{voices=synth.getVoices()||[]}catch(e){voices=[]}

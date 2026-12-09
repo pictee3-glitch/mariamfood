@@ -388,6 +388,15 @@ button.sv:hover strong{color:var(--green)}
 .offers-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .offers-head h2{margin:0}
 .offer-max{background:var(--amber);color:#3a2703;font-weight:700;font-size:.88rem;padding:4px 12px;border-radius:999px}
+.flash-timer{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 11px;background:#17693a;color:#fff;border-radius:12px;padding:7px 13px;max-width:100%}
+.flash-label{font-weight:700;font-size:.9rem;line-height:1.25}
+.flash-boxes{display:inline-flex;align-items:center;gap:5px}
+.flash-unit{display:flex;flex-direction:column;align-items:center;background:var(--amber);color:#3a2703;border-radius:8px;min-width:45px;padding:4px 6px 3px}
+.flash-unit b{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.28rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.flash-unit small{font-size:.58rem;font-weight:700;letter-spacing:.09em;line-height:1.35;text-transform:uppercase}
+html[lang="bn"] .flash-unit small{letter-spacing:0}
+.flash-colon{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.2rem;font-weight:800;color:var(--amber);line-height:1}
+@media(max-width:560px){.flash-timer{width:100%;justify-content:space-between}}
 .offers-head .viewmore{margin:0 0 0 auto}
 .cat{position:relative}
 .catcount{position:absolute;top:10px;right:10px;background:var(--green-soft);color:var(--green);font-size:.78rem;font-weight:700;min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
@@ -434,6 +443,14 @@ button.sv:hover strong{color:var(--green)}
     <div class="offers-head">
       <h2 class="sec">Top Offers</h2>
       <span class="offer-max" id="offerMax"></span>
+      <span class="flash-timer" role="timer" aria-label="Today's offer ends in">
+        <span class="flash-label">Today's offer ends in</span>
+        <span class="flash-boxes">
+          <span class="flash-unit"><b id="flashH">00</b><small>HRS</small></span><span class="flash-colon">:</span>
+          <span class="flash-unit"><b id="flashM">00</b><small>MIN</small></span><span class="flash-colon">:</span>
+          <span class="flash-unit"><b id="flashS">00</b><small>SEC</small></span>
+        </span>
+      </span>
       <button class="viewmore" id="shopAllBtn">Shop All Products</button>
     </div>
     <div class="grid" id="offerGrid"></div>
@@ -1003,6 +1020,7 @@ var PAIRS=[
 ["সহজ রিপ্লেসমেন্ট","Easy Replacement"],
 ["ক্ষতিগ্রস্ত বা ভুল পণ্য? আমরা বদলে দেব — রিটার্ন নীতি দেখুন।","Damaged or wrong item? We replace it — see Return Policy."],
 ["সেরা অফার","Top Offers"],["সব পণ্য কিনুন","Shop All Products"],
+["আজকের অফার শেষ হতে বাকি","Today's offer ends in"],["ঘণ্টা","HRS"],["মিনিট","MIN"],["সেকেন্ড","SEC"],
 ["Mariam Food থেকে অর্ডার করতে অ্যাকাউন্ট লাগে না। পণ্য কার্টে যোগ করে WhatsApp-এ অর্ডার করুন, অথবা হটলাইনে কল করুন — বাকিটা আমরাই দেখব।","You don't need an account to order from Mariam Food. Just add products to the cart and order on WhatsApp, or call our hotline — we will take care of the rest."]
 ];
 var TO_EN={},TO_BN={};
@@ -1806,6 +1824,23 @@ document.querySelectorAll("[data-blog]").forEach(function(b){
    b.textContent=open?t("কম দেখুন ↑","Show less ↑"):t("আরও পড়ুন →","Continue reading →");
  };
 });
+/* Flash Sale countdown: ticks down to 23:59:59 local time, then rolls to the next day */
+(function(){
+ var hEl=document.getElementById("flashH"),mEl=document.getElementById("flashM"),sEl=document.getElementById("flashS");
+ if(!hEl||!mEl||!sEl)return;
+ function pad(n){return (n<10?"0":"")+n}
+ function tick(){
+  var now=new Date(),end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),23,59,59,999);
+  var diff=end-now;
+  if(diff<0)diff+=86400000;
+  var total=Math.floor(diff/1000);
+  hEl.textContent=pad(Math.floor(total/3600));
+  mEl.textContent=pad(Math.floor(total%3600/60));
+  sEl.textContent=pad(total%60);
+ }
+ tick();
+ setInterval(tick,1000);
+})();
 render();updateCart();applyLang("en");
 </script>
 </body>

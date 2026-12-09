@@ -1435,6 +1435,85 @@ function detectCustomerCharacter(name){
  if(maleFirst.indexOf(first)!==-1)return "male";
  return "male";
 }
+/* Spoken confirmation on a successful order (client-side SpeechSynthesis):
+   Bengali voice if the device has one, otherwise an English voice. Silent
+   no-op when the API or any suitable voice is unavailable. */
+var speechToken=0;
+function stopOrderSpeech(){
+ speechToken++;
+ try{
+  if("speechSynthesis" in window&&window.speechSynthesis)window.speechSynthesis.cancel();
+ }catch(e){}
+}
+function speakOrderConfirmation(name,address){
+ var token=++speechToken;
+ try{
+  if(!("speechSynthesis" in window)||!window.speechSynthesis||
+     typeof SpeechSynthesisUtterance==="undefined")return;
+  var synth=window.speechSynthesis;
+  var done=false;
+  function speakWith(voices){
+   if(done||token!==speechToken)return;
+   done=true;
+   try{
+    if(!voices||!voices.length)return;
+    var bnVoice=null,enVoice=null;
+    for(var i=0;i<voices.length;i++){
+     var lang=((voices[i]&&voices[i].lang)||"").toLowerCase().replace(/_/g,"-");
+     if(lang==="bn"||lang.indexOf("bn-")===0){
+      if(!bnVoice||lang==="bn-bd")bnVoice=voices[i];
+     }else if(lang==="en"||lang.indexOf("en-")===0){
+      if(!enVoice||lang==="en-us")enVoice=voices[i];
+     }
+    }
+    var utterance;
+    if(bnVoice){
+     utterance=new SpeechSynthesisUtterance(
+      "ধন্যবাদ, "+name+"! আপনার অর্ডারটি কনফার্ম হয়েছে। পার্সেলটি "+address+"-এর দিকে রওনা হচ্ছে।");
+     utterance.lang="bn-BD";
+     utterance.voice=bnVoice;
+    }else if(enVoice){
+     utterance=new SpeechSynthesisUtterance(
+      "Thank you, "+name+"! Your order is confirmed. Your parcel is on its way to "+address+".");
+     utterance.lang=enVoice.lang||"en-US";
+     utterance.voice=enVoice;
+    }else{
+     return;
+    }
+    try{synth.cancel()}catch(e){}
+    synth.speak(utterance);
+   }catch(e){}
+  }
+  var voices=[];
+  try{voices=synth.getVoices()||[]}catch(e){voices=[]}
+  if(voices.length){speakWith(voices);return}
+  /* getVoices() is often empty at first: wait for voiceschanged,
+     but no longer than ~1s, then use whatever is available. */
+  var timer=null;
+  function cleanup(){
+   if(timer)clearTimeout(timer);
+   try{
+    if(synth.removeEventListener)synth.removeEventListener("voiceschanged",onVoicesChanged);
+    else if(synth.onvoiceschanged===onVoicesChanged)synth.onvoiceschanged=null;
+   }catch(e){}
+  }
+  function onVoicesChanged(){
+   var v=[];
+   try{v=synth.getVoices()||[]}catch(e){v=[]}
+   if(v.length){cleanup();speakWith(v)}
+  }
+  try{
+   if(synth.addEventListener)synth.addEventListener("voiceschanged",onVoicesChanged);
+   else synth.onvoiceschanged=onVoicesChanged;
+  }catch(e){}
+  timer=setTimeout(function(){
+   cleanup();
+   var v=[];
+   try{v=synth.getVoices()||[]}catch(e){v=[]}
+   speakWith(v);
+  },1000);
+ }catch(e){}
+}
 function showOrderResult(state){
  var ok=state===true||state==="ok";
  var dup=state==="duplicate";
@@ -1497,8 +1576,11 @@ function showOrderResult(state){
  document.getElementById("orderClose").setAttribute("aria-label",t("বন্ধ করুন","Close"));
  closeDrawer();closeBuyDrawer();
  orderModal.classList.add("on");document.body.style.overflow="hidden";
+ if(ok)speakOrderConfirmation(lastOrder.payload.name,lastOrder.payload.address);
+ else stopOrderSpeech();
 }
 function closeOrderModal(){
+ stopOrderSpeech();
  orderModal.classList.remove("on");
  if(!modal.classList.contains("on")&&!drawer.classList.contains("on")&&!buyDrawer.classList.contains("on"))document.body.style.overflow="";
 }
